@@ -66,7 +66,9 @@ body.readonly .edit-only{display:none!important}
 .swatch{width:12px;height:12px;border-radius:3px;flex:none}
 
 .charts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:clamp(32px,6vw,96px);margin-top:28px}
-.charts h2{font:600 15px/1.4 var(--sans);margin:0}
+.charts h2{font:600 15px/1.4 var(--sans);margin:0;min-height:32px;display:flex;align-items:center}
+.facethead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.segctl.small button{padding:3px 12px;font-size:13px}
 .cap-note{color:var(--ink-2);font-size:13px;margin:12px 0 0;max-width:46em}
 
 .chart{display:flex;align-items:flex-end;margin-top:20px;min-height:236px}
@@ -105,7 +107,7 @@ body.readonly .edit-only{display:none!important}
 .toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px var(--pad);background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .field{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;min-width:0}
 .field:hover{border-color:var(--ink-2)}
-#q{flex:1 1 200px;max-width:320px}
+#q{flex:1 1 180px;max-width:260px}
 select.field{padding-right:10px;max-width:11.5em}
 select.field.is-set{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .summary{margin-left:auto;color:var(--ink-2);font-size:14px;white-space:nowrap}
@@ -121,17 +123,22 @@ select.field.is-set{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--
 .group .gn{margin-left:auto;font-variant-numeric:tabular-nums}
 .rows{list-style:none;margin:0 -10px;padding:0}
 .rows li{position:relative;border-radius:8px}
-.row{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto auto;align-items:baseline;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px}
+.row{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto auto auto;align-items:baseline;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px}
 .row:hover{background:var(--bg)}
 .row .st{font-size:11px;letter-spacing:1px;line-height:1.9;color:var(--accent)}
 .row .nm{font:400 17px/1.35 var(--serif);overflow-wrap:anywhere}
 .row .nt{display:block;font:400 13px/1.4 var(--sans);color:var(--ink-2);margin-top:2px;white-space:pre-wrap}
-.row .ct,.row .yy{color:var(--ink-2);font-size:13px;white-space:nowrap}
+.row .cu,.row .ct,.row .yy{color:var(--ink-2);font-size:13px;white-space:nowrap}
+.heart{color:var(--gilt);font-size:13px;margin-left:7px}
 .row .yy{font-variant-numeric:tabular-nums}
-.rows[data-sort="place"] .ct,.rows[data-sort="year"] .yy{display:none}
+.rows[data-sort="place"] .ct,.rows[data-sort="year"] .yy,.rows[data-sort="cuisine"] .cu{display:none}
 li.is-sel{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)}
 .row-acts{position:absolute;right:6px;top:6px;display:flex;gap:4px;background:var(--bg);padding-left:8px}
-.row-acts .btn{padding:3px 10px;font-size:13px}
+.row-acts .btn{padding:3px 10px;font-size:13px;text-decoration:none;color:inherit}
+body:not(.readonly) .row-acts{position:static;flex-wrap:wrap;background:none;padding:0 10px 10px calc(2.9em + 20px)}
+.favchip .heart{margin:0}
+.check{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important}
+.check input{width:18px!important;height:18px;margin:0;accent-color:var(--accent)}
 .only-small{display:none}
 .empty{padding:40px 0;color:var(--ink-2)}
 
@@ -156,6 +163,7 @@ li.is-sel{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)}
 .pop b{display:block;font:400 18px/1.25 var(--serif);margin-bottom:2px}
 .pop span{display:block;color:var(--ink-2);font-size:13px}
 .pop p{margin:6px 0 0;white-space:pre-wrap}
+.pop a{display:inline-block;margin-top:8px;font-size:13px}
 .pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 0;font:400 15px/1.3 var(--serif);color:var(--ink)}
 .pop button:hover{color:var(--accent)}
 
@@ -169,7 +177,7 @@ dialog::backdrop{background:rgba(11,18,38,.5)}
 #form{display:grid;gap:14px;padding:24px}
 #form h2{font:400 26px/1.2 var(--serif);margin:0 0 2px}
 #form label{display:grid;gap:5px;font-size:13px;color:var(--ink-2)}
-#form input:not([type=radio]),#form textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:var(--ink);font-size:15px;width:100%}
+#form input:not([type=radio]):not([type=checkbox]),#form textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:var(--ink);font-size:15px;width:100%}
 #form input:hover,#form textarea:hover{border-color:var(--ink-2)}
 #form fieldset{border:0;padding:0;margin:0;min-width:0}
 #form legend{font-size:13px;color:var(--ink-2);padding:0;margin-bottom:5px}
@@ -256,7 +264,13 @@ footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(-
         <p class="cap-note" id="yearNote"></p>
       </div>
       <div>
-        <h2>By country or region</h2>
+        <div class="facethead">
+          <h2 id="facetTitle">By country or region</h2>
+          <div class="segctl small" id="facet" role="group" aria-label="Break down by">
+            <button type="button" data-facet="country" aria-pressed="true">Country</button>
+            <button type="button" data-facet="cuisine" aria-pressed="false">Cuisine</button>
+          </div>
+        </div>
         <div class="chead" aria-hidden="true"><span></span><span></span><span>Restaurants</span><span>Stars</span></div>
         <ul class="countries" id="countries"></ul>
       </div>
@@ -264,17 +278,20 @@ footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(-
   </section>
 
   <div class="toolbar" id="toolbar">
-    <input class="field" id="q" type="search" placeholder="Search restaurants, places or notes" aria-label="Search restaurants, places or notes" autocomplete="off">
+    <input class="field" id="q" type="search" placeholder="Search name, place, cuisine" aria-label="Search by name, place, cuisine, chef or notes" autocomplete="off">
     <div class="filters">
       <select class="field" id="fCountry" aria-label="Country or region"></select>
       <select class="field" id="fCity" aria-label="City or area"></select>
+      <select class="field" id="fCuisine" aria-label="Cuisine"></select>
       <select class="field" id="fYear" aria-label="Year visited"></select>
       <select class="field" id="fSort" aria-label="Sort order">
         <option value="place">Sort by place</option>
         <option value="year">Sort by year</option>
         <option value="stars">Sort by stars</option>
+        <option value="cuisine">Sort by cuisine</option>
         <option value="name">Sort by name</option>
       </select>
+      <button class="chip favchip" id="fFav" type="button" aria-pressed="false" hidden><span class="heart" aria-hidden="true">♥</span>Favorites</button>
     </div>
     <span class="summary" id="summary" aria-live="polite"></span>
     <button class="linkbtn" id="clearBtn" type="button" hidden>Clear filters</button>
@@ -318,7 +335,12 @@ footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(-
       <label>City or area<input name="city" list="cityList" autocomplete="off"></label>
       <label>Country or region<input name="country" list="countryList" autocomplete="off"></label>
     </div>
-    <label>Year visited<input name="year" type="number" inputmode="numeric" min="1900" max="2100"></label>
+    <div class="two">
+      <label>Year visited<input name="year" type="number" inputmode="numeric" min="1900" max="2100"></label>
+      <label>Cuisine<input name="cuisine" list="cuisineList" autocomplete="off"></label>
+    </div>
+    <label>Chef<input name="chef" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="fav">One of my favorites</label>
     <fieldset>
       <legend>Map location</legend>
       <div class="two">
@@ -340,12 +362,13 @@ footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(-
   </form>
   <datalist id="cityList"></datalist>
   <datalist id="countryList"></datalist>
+  <datalist id="cuisineList"></datalist>
 </dialog>
 
 <div id="tip" role="tooltip" hidden></div>
 <div id="toast" role="status" hidden></div>
 
-<script id="seed" type="application/json">{"version":1,"exportedAt":"2026-12-07T11:15:57.674Z","readonly":false,"restaurants":[{"id":"r1","name":"iDen & QuanJuDe Beijing Duck House","stars":1,"city":"Vancouver","country":"Canada","year":2022,"lat":49.2602,"lng":-123.11469,"notes":""},{"id":"r2","name":"Masayoshi","stars":1,"city":"Vancouver","country":"Canada","year":2021,"lat":49.24581,"lng":-123.09001,"notes":""},{"id":"r3","name":"Published on Main","stars":1,"city":"Vancouver","country":"Canada","year":2022,"lat":49.25285,"lng":-123.10117,"notes":""},{"id":"r4","name":"Sumibiyaki Arashi","stars":1,"city":"Vancouver","country":"Canada","year":2026,"lat":49.26297,"lng":-123.09746,"notes":""},{"id":"r5","name":"唐阁","stars":2,"city":"上海","country":"China","year":2024,"lat":31.22373,"lng":121.46989,"notes":""},{"id":"r6","name":"遇外滩","stars":1,"city":"上海","country":"China","year":2026,"lat":31.22827,"lng":121.49386,"notes":""},{"id":"r7","name":"新荣记(新源南路)","stars":3,"city":"北京","country":"China","year":2024,"lat":39.94638,"lng":116.45067,"notes":""},{"id":"r8","name":"美‧大董","stars":1,"city":"北京","country":"China","year":2024,"lat":39.93088,"lng":116.42454,"notes":""},{"id":"r9","name":"金沙厅","stars":1,"city":"杭州","country":"China","year":2025,"lat":30.25376,"lng":120.12407,"notes":""},{"id":"r10","name":"Epicure","stars":3,"city":"Paris","country":"France","year":2023,"lat":48.87172,"lng":2.3148,"notes":""},{"id":"r11","name":"L'Ambroisie","stars":3,"city":"Paris","country":"France","year":2025,"lat":48.85541,"lng":2.3643,"notes":""},{"id":"r12","name":"Le Cinq","stars":3,"city":"Paris","country":"France","year":2023,"lat":48.86867,"lng":2.30078,"notes":""},{"id":"r13","name":"Enrico Bartolini al Mudec","stars":3,"city":"Milan","country":"Italy","year":2025,"lat":45.45169,"lng":9.16146,"notes":""},{"id":"r14","name":"Sushiroku","stars":1,"city":"Osaka","country":"Japan","year":2021,"lat":34.69726,"lng":135.50287,"notes":""},{"id":"r15","name":"Tenjimbashi Aoki","stars":2,"city":"Osaka","country":"Japan","year":2024,"lat":34.71424,"lng":135.51111,"notes":""},{"id":"r16","name":"Ensui","stars":2,"city":"Tokyo","country":"Japan","year":2022,"lat":35.64425,"lng":139.70222,"notes":""},{"id":"r17","name":"Ginza Shinohara","stars":2,"city":"Tokyo","country":"Japan","year":2025,"lat":35.67301,"lng":139.76778,"notes":""},{"id":"r18","name":"Joël Robuchon","stars":3,"city":"Tokyo","country":"Japan","year":2025,"lat":35.64187,"lng":139.71458,"notes":""},{"id":"r19","name":"L'Effervescence","stars":3,"city":"Tokyo","country":"Japan","year":2023,"lat":35.65992,"lng":139.71959,"notes":""},{"id":"r20","name":"Myojaku","stars":3,"city":"Tokyo","country":"Japan","year":2026,"lat":35.6597,"lng":139.72729,"notes":""},{"id":"r21","name":"RyuGin","stars":3,"city":"Tokyo","country":"Japan","year":2025,"lat":35.67347,"lng":139.75925,"notes":""},{"id":"r22","name":"Sobahouse Konjiki Hototogisu","stars":1,"city":"Tokyo","country":"Japan","year":2022,"lat":35.68881,"lng":139.70829,"notes":""},{"id":"r23","name":"Yakitori Omino","stars":1,"city":"Tokyo","country":"Japan","year":2022,"lat":35.70993,"lng":139.8159,"notes":""},{"id":"r24","name":"DiverXO","stars":3,"city":"Madrid","country":"Spain","year":2025,"lat":40.45839,"lng":-3.68597,"notes":""},{"id":"r25","name":"態芮","stars":3,"city":"台北","country":"Taiwan","year":2025,"lat":25.08278,"lng":121.55925,"notes":""},{"id":"r26","name":"Brat","stars":1,"city":"London","country":"United Kingdom","year":2022,"lat":51.52427,"lng":-0.07669,"notes":""},{"id":"r27","name":"Hélène Darroze at The Connaught","stars":3,"city":"London","country":"United Kingdom","year":2022,"lat":51.51018,"lng":-0.15022,"notes":""},{"id":"r28","name":"Lyle’s","stars":1,"city":"London","country":"United Kingdom","year":2022,"lat":51.52378,"lng":-0.07639,"notes":""},{"id":"r29","name":"Restaurant Gordon Ramsay","stars":3,"city":"London","country":"United Kingdom","year":2022,"lat":51.48551,"lng":-0.16206,"notes":""},{"id":"r30","name":"Benu","stars":3,"city":"Bay Area","country":"United States","year":2026,"lat":37.78546,"lng":-122.39908,"notes":""},{"id":"r31","name":"Harbor House","stars":2,"city":"Bay Area","country":"United States","year":2025,"lat":39.13574,"lng":-123.71965,"notes":""},{"id":"r32","name":"Kiln","stars":2,"city":"Bay Area","country":"United States","year":2024,"lat":37.77601,"lng":-122.42038,"notes":""},{"id":"r33","name":"La Toque","stars":1,"city":"Bay Area","country":"United States","year":2019,"lat":38.30396,"lng":-122.28366,"notes":""},{"id":"r34","name":"Madera","stars":1,"city":"Bay Area","country":"United States","year":2019,"lat":37.41941,"lng":-122.21206,"notes":""},{"id":"r35","name":"Quince","stars":3,"city":"Bay Area","country":"United States","year":2024,"lat":37.79746,"lng":-122.4034,"notes":""},{"id":"r36","name":"San Ho Won","stars":1,"city":"Bay Area","country":"United States","year":2023,"lat":37.75958,"lng":-122.41021,"notes":""},{"id":"r37","name":"SingleThread","stars":3,"city":"Bay Area","country":"United States","year":2023,"lat":38.61234,"lng":-122.86969,"notes":""},{"id":"r38","name":"Sushi Shin","stars":1,"city":"Bay Area","country":"United States","year":2022,"lat":37.48658,"lng":-122.23203,"notes":""},{"id":"r39","name":"The French Laundry","stars":3,"city":"Bay Area","country":"United States","year":2024,"lat":38.40426,"lng":-122.36471,"notes":""},{"id":"r40","name":"Bruto","stars":1,"city":"Denver","country":"United States","year":2024,"lat":39.75276,"lng":-104.99695,"notes":""},{"id":"r41","name":"Frasca Food and Wine","stars":1,"city":"Denver","country":"United States","year":2024,"lat":40.0193,"lng":-105.27245,"notes":""},{"id":"r42","name":"Picasso","stars":2,"city":"Las Vegas","country":"United States","year":2018,"lat":36.1127,"lng":-115.1765,"notes":""},{"id":"r43","name":"Wing Lei","stars":1,"city":"Las Vegas","country":"United States","year":2018,"lat":36.12541,"lng":-115.16569,"notes":""},{"id":"r44","name":"CUT","stars":1,"city":"Los Angeles","country":"United States","year":2017,"lat":34.0664,"lng":-118.40082,"notes":""},{"id":"r45","name":"Hayato","stars":2,"city":"Los Angeles","country":"United States","year":2025,"lat":34.03377,"lng":-118.24192,"notes":""},{"id":"r46","name":"Somni","stars":3,"city":"Los Angeles","country":"United States","year":2025,"lat":34.08236,"lng":-118.38851,"notes":""},{"id":"r47","name":"Cote Miami","stars":1,"city":"Miami","country":"United States","year":2026,"lat":25.81291,"lng":-80.19158,"notes":""},{"id":"r48","name":"Hiden","stars":1,"city":"Miami","country":"United States","year":2026,"lat":25.80082,"lng":-80.20139,"notes":""},{"id":"r49","name":"Aureole","stars":1,"city":"New York","country":"United States","year":2016,"lat":40.75555,"lng":-73.98532,"notes":""},{"id":"r50","name":"Café China","stars":1,"city":"New York","country":"United States","year":2016,"lat":40.75011,"lng":-73.98208,"notes":""},{"id":"r51","name":"Cote","stars":1,"city":"New York","country":"United States","year":2019,"lat":40.74104,"lng":-73.99143,"notes":""},{"id":"r52","name":"Jungsik","stars":3,"city":"New York","country":"United States","year":2024,"lat":40.71879,"lng":-74.00909,"notes":""},{"id":"r53","name":"Le Bernardin","stars":3,"city":"New York","country":"United States","year":2024,"lat":40.76139,"lng":-73.98169,"notes":""},{"id":"r54","name":"Marea","stars":2,"city":"New York","country":"United States","year":2018,"lat":40.7675,"lng":-73.98111,"notes":""},{"id":"r55","name":"Odo","stars":2,"city":"New York","country":"United States","year":2024,"lat":40.74033,"lng":-73.99219,"notes":""},{"id":"r56","name":"Oiji Mi","stars":1,"city":"New York","country":"United States","year":2024,"lat":40.73967,"lng":-73.99249,"notes":""},{"id":"r57","name":"Torrisi","stars":1,"city":"New York","country":"United States","year":2024,"lat":40.72422,"lng":-73.9954,"notes":""},{"id":"r58","name":"Yakitori Torishin","stars":1,"city":"New York","country":"United States","year":2016,"lat":40.76506,"lng":-73.98714,"notes":""},{"id":"r59","name":"Yoshino","stars":1,"city":"New York","country":"United States","year":2024,"lat":40.7262,"lng":-73.99211,"notes":""},{"id":"r60","name":"Addison","stars":3,"city":"San Diego","country":"United States","year":2023,"lat":32.93862,"lng":-117.19741,"notes":""},{"id":"r61","name":"Sushi Tadokoro","stars":1,"city":"San Diego","country":"United States","year":2018,"lat":32.7484,"lng":-117.19136,"notes":""},{"id":"r62","name":"Blue Duck Tavern","stars":1,"city":"Washington DC","country":"United States","year":2018,"lat":38.90553,"lng":-77.05116,"notes":""},{"id":"r63","name":"Kinship","stars":1,"city":"Washington DC","country":"United States","year":2018,"lat":38.9034,"lng":-77.02161,"notes":""}]}</script>
+<script id="seed" type="application/json">{"version":1,"exportedAt":"2026-12-07T11:29:15.569Z","readonly":false,"restaurants":[{"id":"r1","name":"iDen & QuanJuDe Beijing Duck House","stars":1,"cuisine":"Chinese","city":"Vancouver","country":"Canada","year":2022,"fav":false,"lat":49.2602,"lng":-123.11469,"notes":""},{"id":"r2","name":"Masayoshi","stars":1,"cuisine":"Sushi","city":"Vancouver","country":"Canada","year":2021,"fav":false,"lat":49.24581,"lng":-123.09001,"notes":""},{"id":"r3","name":"Published on Main","stars":1,"cuisine":"Contemporary","city":"Vancouver","country":"Canada","year":2022,"fav":false,"lat":49.25285,"lng":-123.10117,"notes":""},{"id":"r4","name":"Sumibiyaki Arashi","stars":1,"cuisine":"Yakitori","city":"Vancouver","country":"Canada","year":2026,"fav":false,"lat":49.26297,"lng":-123.09746,"notes":""},{"id":"r5","name":"唐阁","stars":2,"cuisine":"Chinese","city":"上海","country":"China","year":2024,"fav":false,"lat":31.22373,"lng":121.46989,"notes":""},{"id":"r6","name":"遇外滩","stars":1,"cuisine":"Chinese","city":"上海","country":"China","year":2026,"fav":false,"lat":31.22827,"lng":121.49386,"notes":""},{"id":"r7","name":"新荣记(新源南路)","stars":3,"cuisine":"Chinese","city":"北京","country":"China","year":2024,"fav":false,"lat":39.94638,"lng":116.45067,"notes":""},{"id":"r8","name":"美‧大董","stars":1,"cuisine":"Chinese","city":"北京","country":"China","year":2024,"fav":false,"lat":39.93088,"lng":116.42454,"notes":""},{"id":"r9","name":"金沙厅","stars":1,"cuisine":"Chinese","city":"杭州","country":"China","year":2025,"fav":false,"lat":30.25376,"lng":120.12407,"notes":""},{"id":"r10","name":"Epicure","stars":3,"cuisine":"French","city":"Paris","country":"France","year":2023,"fav":false,"lat":48.87172,"lng":2.3148,"notes":""},{"id":"r11","name":"L'Ambroisie","stars":3,"cuisine":"French","city":"Paris","country":"France","year":2025,"fav":false,"lat":48.85541,"lng":2.3643,"notes":""},{"id":"r12","name":"Le Cinq","stars":3,"cuisine":"French","city":"Paris","country":"France","year":2023,"fav":false,"lat":48.86867,"lng":2.30078,"notes":""},{"id":"r13","name":"Enrico Bartolini al Mudec","stars":3,"cuisine":"Italian","city":"Milan","country":"Italy","year":2025,"fav":false,"lat":45.45169,"lng":9.16146,"notes":""},{"id":"r14","name":"Sushiroku","stars":1,"cuisine":"Sushi","city":"Osaka","country":"Japan","year":2021,"fav":false,"lat":34.69726,"lng":135.50287,"notes":""},{"id":"r15","name":"Tenjimbashi Aoki","stars":2,"cuisine":"Japanese","city":"Osaka","country":"Japan","year":2024,"fav":false,"lat":34.71424,"lng":135.51111,"notes":""},{"id":"r16","name":"Ensui","stars":2,"cuisine":"Japanese","city":"Tokyo","country":"Japan","year":2022,"fav":false,"lat":35.64425,"lng":139.70222,"notes":""},{"id":"r17","name":"Ginza Shinohara","stars":2,"cuisine":"Japanese","city":"Tokyo","country":"Japan","year":2025,"fav":false,"lat":35.67301,"lng":139.76778,"notes":""},{"id":"r18","name":"Joël Robuchon","stars":3,"cuisine":"French","city":"Tokyo","country":"Japan","year":2025,"fav":false,"lat":35.64187,"lng":139.71458,"notes":""},{"id":"r19","name":"L'Effervescence","stars":3,"cuisine":"French","city":"Tokyo","country":"Japan","year":2023,"fav":false,"lat":35.65992,"lng":139.71959,"notes":""},{"id":"r20","name":"Myojaku","stars":3,"cuisine":"Japanese","city":"Tokyo","country":"Japan","year":2026,"fav":false,"lat":35.6597,"lng":139.72729,"notes":""},{"id":"r21","name":"RyuGin","stars":3,"cuisine":"Japanese","city":"Tokyo","country":"Japan","year":2025,"fav":false,"lat":35.67347,"lng":139.75925,"notes":""},{"id":"r22","name":"Sobahouse Konjiki Hototogisu","stars":1,"cuisine":"Ramen","city":"Tokyo","country":"Japan","year":2022,"fav":false,"lat":35.68881,"lng":139.70829,"notes":""},{"id":"r23","name":"Yakitori Omino","stars":1,"cuisine":"Yakitori","city":"Tokyo","country":"Japan","year":2022,"fav":false,"lat":35.70993,"lng":139.8159,"notes":""},{"id":"r24","name":"DiverXO","stars":3,"cuisine":"Contemporary","city":"Madrid","country":"Spain","year":2025,"fav":false,"lat":40.45839,"lng":-3.68597,"notes":""},{"id":"r25","name":"態芮","stars":3,"cuisine":"Taiwanese","city":"台北","country":"Taiwan","year":2025,"fav":false,"lat":25.08278,"lng":121.55925,"notes":""},{"id":"r26","name":"Brat","stars":1,"cuisine":"British","city":"London","country":"United Kingdom","year":2022,"fav":false,"lat":51.52427,"lng":-0.07669,"notes":""},{"id":"r27","name":"Hélène Darroze at The Connaught","stars":3,"cuisine":"French","city":"London","country":"United Kingdom","year":2022,"fav":false,"lat":51.51018,"lng":-0.15022,"notes":""},{"id":"r28","name":"Lyle’s","stars":1,"cuisine":"British","city":"London","country":"United Kingdom","year":2022,"fav":false,"lat":51.52378,"lng":-0.07639,"notes":""},{"id":"r29","name":"Restaurant Gordon Ramsay","stars":3,"cuisine":"French","city":"London","country":"United Kingdom","year":2022,"fav":false,"lat":51.48551,"lng":-0.16206,"notes":""},{"id":"r30","name":"Benu","stars":3,"cuisine":"Contemporary","city":"Bay Area","country":"United States","year":2026,"fav":false,"lat":37.78546,"lng":-122.39908,"notes":""},{"id":"r31","name":"Harbor House","stars":2,"cuisine":"Californian","city":"Bay Area","country":"United States","year":2025,"fav":false,"lat":39.13574,"lng":-123.71965,"notes":""},{"id":"r32","name":"Kiln","stars":2,"cuisine":"Contemporary","city":"Bay Area","country":"United States","year":2024,"fav":false,"lat":37.77601,"lng":-122.42038,"notes":""},{"id":"r33","name":"La Toque","stars":1,"cuisine":"French","city":"Bay Area","country":"United States","year":2019,"fav":false,"lat":38.30396,"lng":-122.28366,"notes":""},{"id":"r34","name":"Madera","stars":1,"cuisine":"Californian","city":"Bay Area","country":"United States","year":2019,"fav":false,"lat":37.41941,"lng":-122.21206,"notes":""},{"id":"r35","name":"Quince","stars":3,"cuisine":"Californian","city":"Bay Area","country":"United States","year":2024,"fav":false,"lat":37.79746,"lng":-122.4034,"notes":""},{"id":"r36","name":"San Ho Won","stars":1,"cuisine":"Korean","city":"Bay Area","country":"United States","year":2023,"fav":false,"lat":37.75958,"lng":-122.41021,"notes":""},{"id":"r37","name":"SingleThread","stars":3,"cuisine":"Californian","city":"Bay Area","country":"United States","year":2023,"fav":false,"lat":38.61234,"lng":-122.86969,"notes":""},{"id":"r38","name":"Sushi Shin","stars":1,"cuisine":"Sushi","city":"Bay Area","country":"United States","year":2022,"fav":false,"lat":37.48658,"lng":-122.23203,"notes":""},{"id":"r39","name":"The French Laundry","stars":3,"cuisine":"French","city":"Bay Area","country":"United States","year":2024,"fav":false,"lat":38.40426,"lng":-122.36471,"notes":""},{"id":"r40","name":"Bruto","stars":1,"cuisine":"Contemporary","city":"Denver","country":"United States","year":2024,"fav":false,"lat":39.75276,"lng":-104.99695,"notes":""},{"id":"r41","name":"Frasca Food and Wine","stars":1,"cuisine":"Italian","city":"Denver","country":"United States","year":2024,"fav":false,"lat":40.0193,"lng":-105.27245,"notes":""},{"id":"r42","name":"Picasso","stars":2,"cuisine":"French","city":"Las Vegas","country":"United States","year":2018,"fav":false,"lat":36.1127,"lng":-115.1765,"notes":""},{"id":"r43","name":"Wing Lei","stars":1,"cuisine":"Chinese","city":"Las Vegas","country":"United States","year":2018,"fav":false,"lat":36.12541,"lng":-115.16569,"notes":""},{"id":"r44","name":"CUT","stars":1,"cuisine":"Steakhouse","city":"Los Angeles","country":"United States","year":2017,"fav":false,"lat":34.0664,"lng":-118.40082,"notes":""},{"id":"r45","name":"Hayato","stars":2,"cuisine":"Japanese","city":"Los Angeles","country":"United States","year":2025,"fav":false,"lat":34.03377,"lng":-118.24192,"notes":""},{"id":"r46","name":"Somni","stars":3,"cuisine":"Contemporary","city":"Los Angeles","country":"United States","year":2025,"fav":false,"lat":34.08236,"lng":-118.38851,"notes":""},{"id":"r47","name":"Cote Miami","stars":1,"cuisine":"Korean","city":"Miami","country":"United States","year":2026,"fav":false,"lat":25.81291,"lng":-80.19158,"notes":""},{"id":"r48","name":"Hiden","stars":1,"cuisine":"Sushi","city":"Miami","country":"United States","year":2026,"fav":false,"lat":25.80082,"lng":-80.20139,"notes":""},{"id":"r49","name":"Aureole","stars":1,"cuisine":"Contemporary","city":"New York","country":"United States","year":2016,"fav":false,"lat":40.75555,"lng":-73.98532,"notes":""},{"id":"r50","name":"Café China","stars":1,"cuisine":"Chinese","city":"New York","country":"United States","year":2016,"fav":false,"lat":40.75011,"lng":-73.98208,"notes":""},{"id":"r51","name":"Cote","stars":1,"cuisine":"Korean","city":"New York","country":"United States","year":2019,"fav":false,"lat":40.74104,"lng":-73.99143,"notes":""},{"id":"r52","name":"Jungsik","stars":3,"cuisine":"Korean","city":"New York","country":"United States","year":2024,"fav":false,"lat":40.71879,"lng":-74.00909,"notes":""},{"id":"r53","name":"Le Bernardin","stars":3,"cuisine":"French","city":"New York","country":"United States","year":2024,"fav":false,"lat":40.76139,"lng":-73.98169,"notes":""},{"id":"r54","name":"Marea","stars":2,"cuisine":"Italian","city":"New York","country":"United States","year":2018,"fav":false,"lat":40.7675,"lng":-73.98111,"notes":""},{"id":"r55","name":"Odo","stars":2,"cuisine":"Japanese","city":"New York","country":"United States","year":2024,"fav":false,"lat":40.74033,"lng":-73.99219,"notes":""},{"id":"r56","name":"Oiji Mi","stars":1,"cuisine":"Korean","city":"New York","country":"United States","year":2024,"fav":false,"lat":40.73967,"lng":-73.99249,"notes":""},{"id":"r57","name":"Torrisi","stars":1,"cuisine":"Italian","city":"New York","country":"United States","year":2024,"fav":false,"lat":40.72422,"lng":-73.9954,"notes":""},{"id":"r58","name":"Yakitori Torishin","stars":1,"cuisine":"Yakitori","city":"New York","country":"United States","year":2016,"fav":false,"lat":40.76506,"lng":-73.98714,"notes":""},{"id":"r59","name":"Yoshino","stars":1,"cuisine":"Sushi","city":"New York","country":"United States","year":2024,"fav":false,"lat":40.7262,"lng":-73.99211,"notes":""},{"id":"r60","name":"Addison","stars":3,"cuisine":"Californian","city":"San Diego","country":"United States","year":2023,"fav":false,"lat":32.93862,"lng":-117.19741,"notes":""},{"id":"r61","name":"Sushi Tadokoro","stars":1,"cuisine":"Sushi","city":"San Diego","country":"United States","year":2018,"fav":false,"lat":32.7484,"lng":-117.19136,"notes":""},{"id":"r62","name":"Blue Duck Tavern","stars":1,"cuisine":"Contemporary","city":"Washington DC","country":"United States","year":2018,"fav":false,"lat":38.90553,"lng":-77.05116,"notes":""},{"id":"r63","name":"Kinship","stars":1,"cuisine":"Contemporary","city":"Washington DC","country":"United States","year":2018,"fav":false,"lat":38.9034,"lng":-77.02161,"notes":""}]}</script>
 <script id="app">
 (() => {
 'use strict';
@@ -391,6 +414,9 @@ function normalize(r, i) {
     stars: Math.min(3, Math.max(1, Math.round(num(r.stars) || 1))),
     city: String(r.city || '').trim(),
     country: String(r.country || '').trim(),
+    cuisine: String(r.cuisine || '').trim(),
+    chef: String(r.chef || '').trim(),
+    fav: !!r.fav,
     year: num(r.year) ? Math.round(num(r.year)) : null,
     lat: num(r.lat), lng: num(r.lng),
     notes: String(r.notes || '')
@@ -399,21 +425,26 @@ function normalize(r, i) {
 const seedCopy = () => SEED.restaurants.map(normalize);
 let data = (canEdit && store.load() || SEED.restaurants).map(normalize);
 const hasLoc = r => r.lat !== null && r.lng !== null;
+const mapsUrl = r => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([r.name, r.city, r.country].filter(Boolean).join(', '));
 const byId = id => data.find(r => r.id === id);
 
 /* ---------- state ---------- */
-const f = { q: '', stars: new Set(), country: '', city: '', year: '' };
+const f = { q: '', stars: new Set(), country: '', city: '', year: '', cuisine: '', fav: false };
+function resetFilters() { f.q = ''; f.stars.clear(); f.country = ''; f.city = ''; f.year = ''; f.cuisine = ''; f.fav = false; }
 let sort = 'place';
 let metric = 'stars';
+let facet = 'country';
 let selected = null;
-const isFiltered = () => !!(f.q || f.stars.size || f.country || f.city || f.year);
+const isFiltered = () => !!(f.q || f.stars.size || f.country || f.city || f.year || f.cuisine || f.fav);
 function matches(r) {
   if (f.stars.size && !f.stars.has(r.stars)) return false;
   if (f.country && r.country !== f.country) return false;
   if (f.city && r.city !== f.city) return false;
   if (f.year && String(r.year) !== f.year) return false;
+  if (f.cuisine && r.cuisine !== f.cuisine) return false;
+  if (f.fav && !r.fav) return false;
   if (f.q) {
-    const hay = (r.name + ' ' + r.city + ' ' + r.country + ' ' + r.notes).toLowerCase();
+    const hay = (r.name + ' ' + r.city + ' ' + r.country + ' ' + r.cuisine + ' ' + r.chef + ' ' + r.notes).toLowerCase();
     if (!hay.includes(f.q.toLowerCase())) return false;
   }
   return true;
@@ -458,10 +489,13 @@ function renderHero() {
     return `<button type="button" class="chip" data-stars="${s}" aria-pressed="${f.stars.has(s)}" title="${nRest(n)}, ${nStars(n * s)}"><span class="swatch s${s}"></span>${STAR_NAME[s]}<span class="n">${byStars ? n * s : n}</span></button>`;
   }).join('');
 
-  // countries: bar follows the chosen measure, both numbers always shown
+  // breakdown by country or cuisine: bar follows the chosen measure, both numbers always shown
+  const key = facet === 'cuisine' ? 'cuisine' : 'country';
+  $('#facetTitle').textContent = key === 'cuisine' ? 'By cuisine' : 'By country or region';
+  $$('#facet button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.facet === facet)));
   const m = new Map();
   data.forEach(r => {
-    const k = r.country || '';
+    const k = r[key] || '';
     const o = m.get(k) || { n: 0, stars: 0, by: { 1: 0, 2: 0, 3: 0 } };
     o.n++; o.stars += r.stars; o.by[r.stars]++; m.set(k, o);
   });
@@ -469,7 +503,7 @@ function renderHero() {
   const rows = [...m].sort((a, b) => val(b[1]) - val(a[1]) || b[1].stars - a[1].stars || a[0].localeCompare(b[0]));
   const max = rows.length ? val(rows[0][1]) : 1;
   $('#countries').innerHTML = rows.map(([k, o]) =>
-    `<li><button type="button" class="crow${f.country === k && k ? ' is-on' : ''}${f.country && f.country !== k ? ' is-dim' : ''}" data-country="${esc(k)}" aria-pressed="${f.country === k && !!k}" aria-label="${esc(k || 'Not set')}: ${nRest(o.n)}, ${nStars(o.stars)}">` +
+    `<li><button type="button" class="crow${f[key] === k && k ? ' is-on' : ''}${f[key] && f[key] !== k ? ' is-dim' : ''}" data-value="${esc(k)}" aria-pressed="${f[key] === k && !!k}" aria-label="${esc(k || 'Not set')}: ${nRest(o.n)}, ${nStars(o.stars)}">` +
     `<span class="cname">${esc(k || 'Not set')}</span>` +
     `<span><span class="cbar" style="width:${(val(o) / max * 100).toFixed(1)}%">${[3, 2, 1].filter(s => o.by[s]).map(s => `<i class="s${s}" style="flex:${o.by[s] * (byStars ? s : 1)} 0 0"></i>`).join('')}</span></span>` +
     `<span class="cnum${byStars ? '' : ' is-main'}">${o.n}</span><span class="cnum${byStars ? ' is-main' : ''}">${o.stars}</span></button></li>`).join('');
@@ -484,6 +518,13 @@ function renderToolbar() {
   const ct = countBy(pool, 'city');
   if (f.city && !ct.has(f.city)) f.city = '';
   $('#fCity').innerHTML = opt('', 'All places', f.city) + [...ct].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => opt(k, k, f.city)).join('');
+  const cu = countBy(data.filter(r => r.cuisine), 'cuisine');
+  if (f.cuisine && !cu.has(f.cuisine)) f.cuisine = '';
+  $('#fCuisine').innerHTML = opt('', 'All cuisines', f.cuisine) + [...cu].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => opt(k, k, f.cuisine)).join('');
+  $('#fCuisine').classList.toggle('is-set', !!f.cuisine);
+  if (f.fav && !data.some(r => r.fav)) f.fav = false;
+  $('#fFav').hidden = !data.some(r => r.fav);
+  $('#fFav').setAttribute('aria-pressed', String(f.fav));
   const ys = [...new Set(data.map(r => r.year).filter(Boolean))].sort((a, b) => b - a);
   $('#fYear').innerHTML = opt('', 'All years', f.year) + ys.map(y => opt(y, y, f.year)).join('');
   $('#fSort').value = sort;
@@ -520,6 +561,11 @@ function renderList() {
     rows.sort((a, b) => (b.year || 0) - (a.year || 0) || b.stars - a.stars || cmpName(a, b));
     keyOf = r => String(r.year);
     labelOf = r => `<b>${r.year || 'Year not set'}</b>`;
+  } else if (sort === 'cuisine') {
+    const uN = countBy(data, 'cuisine');
+    rows.sort((a, b) => (uN.get(b.cuisine) - uN.get(a.cuisine)) || a.cuisine.localeCompare(b.cuisine) || b.stars - a.stars || cmpName(a, b));
+    keyOf = r => r.cuisine;
+    labelOf = r => `<b>${esc(r.cuisine || 'Cuisine not set')}</b>`;
   } else if (sort === 'stars') {
     rows.sort((a, b) => b.stars - a.stars || cmpName(a, b));
     keyOf = r => String(r.stars);
@@ -540,12 +586,14 @@ function rowHtml(r) {
   const sel = r.id === selected;
   const acts = sel ? `<div class="row-acts">` +
     (hasLoc(r) ? `<button class="btn only-small" type="button" data-act="locate" data-id="${esc(r.id)}">Map</button>` : '') +
+    `<a class="btn" href="${esc(mapsUrl(r))}" target="_blank" rel="noopener">Google Maps</a>` +
+    `<button class="btn edit-only" type="button" data-act="fav" data-id="${esc(r.id)}" aria-pressed="${r.fav}">${r.fav ? '♥ Favorite' : '♡ Favorite'}</button>` +
     `<button class="btn edit-only" type="button" data-act="edit" data-id="${esc(r.id)}">Edit</button>` +
     `<button class="btn danger edit-only" type="button" data-act="delete" data-id="${esc(r.id)}">Delete</button></div>` : '';
   return `<li class="${sel ? 'is-sel' : ''}" data-row="${esc(r.id)}"><button type="button" class="row" data-id="${esc(r.id)}" aria-pressed="${sel}">` +
     `<span class="st" role="img" aria-label="${STAR_NAME[r.stars]}">${starGlyphs(r.stars)}</span>` +
-    `<span class="nm">${esc(r.name)}${r.notes ? `<span class="nt">${esc(r.notes)}</span>` : ''}</span>` +
-    `<span class="ct">${esc(r.city)}</span><span class="yy">${r.year || ''}</span></button>${acts}</li>`;
+    `<span class="nm">${esc(r.name)}${r.fav ? '<span class="heart" role="img" aria-label="Favorite">♥</span>' : ''}${r.chef ? `<span class="nt">Chef ${esc(r.chef)}</span>` : ''}${r.notes ? `<span class="nt">${esc(r.notes)}</span>` : ''}</span>` +
+    `<span class="cu">${esc(r.cuisine)}</span><span class="ct">${esc(r.city)}</span><span class="yy">${r.year || ''}</span></button>${acts}</li>`;
 }
 
 /* ---------- map ---------- */
@@ -608,7 +656,7 @@ function initMap() {
 }
 function popupHtml(r) {
   const where = [r.city, r.country].filter(Boolean).join(', ');
-  return `<div class="pop"><b>${esc(r.name)}</b><span>${starGlyphs(r.stars)} ${STAR_NAME[r.stars]}</span><span>${esc(where)}${r.year ? (where ? ', ' : '') + r.year : ''}</span>${r.notes ? `<p>${esc(r.notes)}</p>` : ''}</div>`;
+  return `<div class="pop"><b>${esc(r.name)}${r.fav ? '<span class="heart" role="img" aria-label="Favorite">♥</span>' : ''}</b><span>${starGlyphs(r.stars)} ${STAR_NAME[r.stars]}${r.cuisine ? ', ' + esc(r.cuisine) : ''}</span><span>${esc(where)}${r.year ? (where ? ', ' : '') + r.year : ''}</span>${r.chef ? `<span>Chef ${esc(r.chef)}</span>` : ''}${r.notes ? `<p>${esc(r.notes)}</p>` : ''}<a href="${esc(mapsUrl(r))}" target="_blank" rel="noopener">Open in Google Maps</a></div>`;
 }
 function placeLabel(rs) {
   const cities = [...new Set(rs.map(r => r.city).filter(Boolean))];
@@ -731,7 +779,7 @@ function applyFilter() {
   if (!cur || !matches(cur)) { selected = null; if (map) map.closePopup(); }
   renderAll(true);
 }
-function clearFilters() { f.q = ''; f.stars.clear(); f.country = ''; f.city = ''; f.year = ''; applyFilter(); }
+function clearFilters() { resetFilters(); applyFilter(); }
 function renderFoot() {
   const d = new Date(savedAt);
   const day = isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -779,15 +827,17 @@ const form = new Proxy({}, { get: (_, k) => formEl.elements.namedItem(k) });
 let editingId = null;
 function openEdit(id) {
   editingId = id || null;
-  const r = id ? byId(id) : { name: '', stars: 1, city: f.city, country: f.country, year: new Date().getFullYear(), lat: null, lng: null, notes: '' };
+  const r = id ? byId(id) : { name: '', stars: 1, city: f.city, country: f.country, cuisine: f.cuisine, chef: '', fav: false, year: new Date().getFullYear(), lat: null, lng: null, notes: '' };
   $('#dlgTitle').textContent = id ? 'Edit restaurant' : 'Add restaurant';
   form.name.value = r.name; form.city.value = r.city; form.country.value = r.country;
   form.year.value = r.year || ''; form.notes.value = r.notes;
+  form.cuisine.value = r.cuisine; form.chef.value = r.chef; form.fav.checked = !!r.fav;
   form.lat.value = r.lat ?? ''; form.lng.value = r.lng ?? '';
   form.stars.value = String(r.stars);
   $('#formErr').textContent = ''; $('#locMsg').textContent = '';
   $('#cityList').innerHTML = [...new Set(data.map(x => x.city).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join('');
   $('#countryList').innerHTML = [...new Set(data.map(x => x.country).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join('');
+  $('#cuisineList').innerHTML = [...new Set(data.map(x => x.cuisine).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join('');
   dlg.showModal();
   form.name.focus();
 }
@@ -805,18 +855,23 @@ function saveForm() {
   const old = editingId ? byId(editingId) : null;
   const rec = normalize({
     id: old ? old.id : 'r' + Date.now().toString(36),
-    name, stars: form.stars.value, city: form.city.value, country: form.country.value, year, lat, lng, notes: form.notes.value.trim()
+    name, stars: form.stars.value, city: form.city.value, country: form.country.value, cuisine: form.cuisine.value, chef: form.chef.value, fav: form.fav.checked, year, lat, lng, notes: form.notes.value.trim()
   }, 0);
   if (old) data = data.map(r => r.id === old.id ? rec : r); else data = [...data, rec];
   dlg.close();
   const ok = commit();
-  if (!matches(rec)) { f.q = ''; f.stars.clear(); f.country = ''; f.city = ''; f.year = ''; }
+  if (!matches(rec)) resetFilters();
   selected = rec.id;
   renderAll(false);
   if (ok) toast(old ? `Saved "${rec.name}"` : `Added "${rec.name}"`);
   const row = $(`[data-row="${CSS.escape(rec.id)}"]`);
   if (row && !isHidden($('#list'))) row.scrollIntoView({ block: 'nearest' });
   showOnMap(rec.id, true);
+}
+function toggleFav(id) {
+  data = data.map(r => r.id === id ? { ...r, fav: !r.fav } : r);
+  commit(); renderAll(false);
+  refocus(`[data-act="fav"][data-id="${CSS.escape(id)}"]`);
 }
 function removeOne(id) {
   const r = byId(id); if (!r) return;
@@ -909,8 +964,14 @@ $('#legend').addEventListener('click', e => {
   const s = +c.dataset.stars; f.stars.has(s) ? f.stars.delete(s) : f.stars.add(s); applyFilter(); refocus(`.chip[data-stars="${s}"]`);
 });
 $('#countries').addEventListener('click', e => {
-  const c = e.target.closest('.crow'); if (!c || !c.dataset.country) return;
-  const k = c.dataset.country; f.country = f.country === k ? '' : k; f.city = ''; applyFilter(); refocus(`.crow[data-country="${CSS.escape(k)}"]`);
+  const c = e.target.closest('.crow'); if (!c || !c.dataset.value) return;
+  const k = c.dataset.value, key = facet === 'cuisine' ? 'cuisine' : 'country';
+  f[key] = f[key] === k ? '' : k; if (key === 'country') f.city = '';
+  applyFilter(); refocus(`.crow[data-value="${CSS.escape(k)}"]`);
+});
+$('#facet').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  facet = b.dataset.facet; renderHero(); refocus(`#facet [data-facet="${facet}"]`);
 });
 let qTimer = 0;
 $('#q').addEventListener('input', e => {
@@ -925,6 +986,8 @@ $('#q').addEventListener('input', e => {
 $('#fCountry').addEventListener('change', e => { f.country = e.target.value; f.city = ''; applyFilter(); });
 $('#fCity').addEventListener('change', e => { f.city = e.target.value; applyFilter(); });
 $('#fYear').addEventListener('change', e => { f.year = e.target.value; applyFilter(); });
+$('#fCuisine').addEventListener('change', e => { f.cuisine = e.target.value; applyFilter(); });
+$('#fFav').addEventListener('click', () => { f.fav = !f.fav; applyFilter(); refocus('#fFav'); });
 $('#fSort').addEventListener('change', e => { sort = e.target.value; renderList(); });
 $('#clearBtn').addEventListener('click', clearFilters);
 $('.viewsw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); });
@@ -935,6 +998,7 @@ $('#list').addEventListener('click', e => {
     if (act.dataset.act === 'clear') clearFilters();
     else if (act.dataset.act === 'edit') openEdit(id);
     else if (act.dataset.act === 'delete') removeOne(id);
+    else if (act.dataset.act === 'fav') toggleFav(id);
     else if (act.dataset.act === 'locate') { setView('map'); $('#mapwrap').scrollIntoView({ block: 'nearest' }); }
     return;
   }

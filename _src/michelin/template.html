@@ -66,7 +66,9 @@ body.readonly .edit-only{display:none!important}
 .swatch{width:12px;height:12px;border-radius:3px;flex:none}
 
 .charts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:clamp(32px,6vw,96px);margin-top:28px}
-.charts h2{font:600 15px/1.4 var(--sans);margin:0}
+.charts h2{font:600 15px/1.4 var(--sans);margin:0;min-height:32px;display:flex;align-items:center}
+.facethead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.segctl.small button{padding:3px 12px;font-size:13px}
 .cap-note{color:var(--ink-2);font-size:13px;margin:12px 0 0;max-width:46em}
 
 .chart{display:flex;align-items:flex-end;margin-top:20px;min-height:236px}
@@ -105,7 +107,7 @@ body.readonly .edit-only{display:none!important}
 .toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px var(--pad);background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .field{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;min-width:0}
 .field:hover{border-color:var(--ink-2)}
-#q{flex:1 1 200px;max-width:320px}
+#q{flex:1 1 180px;max-width:260px}
 select.field{padding-right:10px;max-width:11.5em}
 select.field.is-set{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .summary{margin-left:auto;color:var(--ink-2);font-size:14px;white-space:nowrap}
@@ -121,17 +123,22 @@ select.field.is-set{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--
 .group .gn{margin-left:auto;font-variant-numeric:tabular-nums}
 .rows{list-style:none;margin:0 -10px;padding:0}
 .rows li{position:relative;border-radius:8px}
-.row{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto auto;align-items:baseline;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px}
+.row{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto auto auto;align-items:baseline;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px}
 .row:hover{background:var(--bg)}
 .row .st{font-size:11px;letter-spacing:1px;line-height:1.9;color:var(--accent)}
 .row .nm{font:400 17px/1.35 var(--serif);overflow-wrap:anywhere}
 .row .nt{display:block;font:400 13px/1.4 var(--sans);color:var(--ink-2);margin-top:2px;white-space:pre-wrap}
-.row .ct,.row .yy{color:var(--ink-2);font-size:13px;white-space:nowrap}
+.row .cu,.row .ct,.row .yy{color:var(--ink-2);font-size:13px;white-space:nowrap}
+.heart{color:var(--gilt);font-size:13px;margin-left:7px}
 .row .yy{font-variant-numeric:tabular-nums}
-.rows[data-sort="place"] .ct,.rows[data-sort="year"] .yy{display:none}
+.rows[data-sort="place"] .ct,.rows[data-sort="year"] .yy,.rows[data-sort="cuisine"] .cu{display:none}
 li.is-sel{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)}
 .row-acts{position:absolute;right:6px;top:6px;display:flex;gap:4px;background:var(--bg);padding-left:8px}
-.row-acts .btn{padding:3px 10px;font-size:13px}
+.row-acts .btn{padding:3px 10px;font-size:13px;text-decoration:none;color:inherit}
+body:not(.readonly) .row-acts{position:static;flex-wrap:wrap;background:none;padding:0 10px 10px calc(2.9em + 20px)}
+.favchip .heart{margin:0}
+.check{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important}
+.check input{width:18px!important;height:18px;margin:0;accent-color:var(--accent)}
 .only-small{display:none}
 .empty{padding:40px 0;color:var(--ink-2)}
 
@@ -156,6 +163,7 @@ li.is-sel{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)}
 .pop b{display:block;font:400 18px/1.25 var(--serif);margin-bottom:2px}
 .pop span{display:block;color:var(--ink-2);font-size:13px}
 .pop p{margin:6px 0 0;white-space:pre-wrap}
+.pop a{display:inline-block;margin-top:8px;font-size:13px}
 .pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 0;font:400 15px/1.3 var(--serif);color:var(--ink)}
 .pop button:hover{color:var(--accent)}
 
@@ -169,7 +177,7 @@ dialog::backdrop{background:rgba(11,18,38,.5)}
 #form{display:grid;gap:14px;padding:24px}
 #form h2{font:400 26px/1.2 var(--serif);margin:0 0 2px}
 #form label{display:grid;gap:5px;font-size:13px;color:var(--ink-2)}
-#form input:not([type=radio]),#form textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:var(--ink);font-size:15px;width:100%}
+#form input:not([type=radio]):not([type=checkbox]),#form textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:var(--ink);font-size:15px;width:100%}
 #form input:hover,#form textarea:hover{border-color:var(--ink-2)}
 #form fieldset{border:0;padding:0;margin:0;min-width:0}
 #form legend{font-size:13px;color:var(--ink-2);padding:0;margin-bottom:5px}
@@ -256,7 +264,13 @@ footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(-
         <p class="cap-note" id="yearNote"></p>
       </div>
       <div>
-        <h2>By country or region</h2>
+        <div class="facethead">
+          <h2 id="facetTitle">By country or region</h2>
+          <div class="segctl small" id="facet" role="group" aria-label="Break down by">
+            <button type="button" data-facet="country" aria-pressed="true">Country</button>
+            <button type="button" data-facet="cuisine" aria-pressed="false">Cuisine</button>
+          </div>
+        </div>
         <div class="chead" aria-hidden="true"><span></span><span></span><span>Restaurants</span><span>Stars</span></div>
         <ul class="countries" id="countries"></ul>
       </div>
@@ -264,17 +278,20 @@ footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(-
   </section>
 
   <div class="toolbar" id="toolbar">
-    <input class="field" id="q" type="search" placeholder="Search restaurants, places or notes" aria-label="Search restaurants, places or notes" autocomplete="off">
+    <input class="field" id="q" type="search" placeholder="Search name, place, cuisine" aria-label="Search by name, place, cuisine, chef or notes" autocomplete="off">
     <div class="filters">
       <select class="field" id="fCountry" aria-label="Country or region"></select>
       <select class="field" id="fCity" aria-label="City or area"></select>
+      <select class="field" id="fCuisine" aria-label="Cuisine"></select>
       <select class="field" id="fYear" aria-label="Year visited"></select>
       <select class="field" id="fSort" aria-label="Sort order">
         <option value="place">Sort by place</option>
         <option value="year">Sort by year</option>
         <option value="stars">Sort by stars</option>
+        <option value="cuisine">Sort by cuisine</option>
         <option value="name">Sort by name</option>
       </select>
+      <button class="chip favchip" id="fFav" type="button" aria-pressed="false" hidden><span class="heart" aria-hidden="true">♥</span>Favorites</button>
     </div>
     <span class="summary" id="summary" aria-live="polite"></span>
     <button class="linkbtn" id="clearBtn" type="button" hidden>Clear filters</button>
@@ -318,7 +335,12 @@ footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(-
       <label>City or area<input name="city" list="cityList" autocomplete="off"></label>
       <label>Country or region<input name="country" list="countryList" autocomplete="off"></label>
     </div>
-    <label>Year visited<input name="year" type="number" inputmode="numeric" min="1900" max="2100"></label>
+    <div class="two">
+      <label>Year visited<input name="year" type="number" inputmode="numeric" min="1900" max="2100"></label>
+      <label>Cuisine<input name="cuisine" list="cuisineList" autocomplete="off"></label>
+    </div>
+    <label>Chef<input name="chef" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="fav">One of my favorites</label>
     <fieldset>
       <legend>Map location</legend>
       <div class="two">
@@ -340,6 +362,7 @@ footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(-
   </form>
   <datalist id="cityList"></datalist>
   <datalist id="countryList"></datalist>
+  <datalist id="cuisineList"></datalist>
 </dialog>
 
 <div id="tip" role="tooltip" hidden></div>
@@ -391,6 +414,9 @@ function normalize(r, i) {
     stars: Math.min(3, Math.max(1, Math.round(num(r.stars) || 1))),
     city: String(r.city || '').trim(),
     country: String(r.country || '').trim(),
+    cuisine: String(r.cuisine || '').trim(),
+    chef: String(r.chef || '').trim(),
+    fav: !!r.fav,
     year: num(r.year) ? Math.round(num(r.year)) : null,
     lat: num(r.lat), lng: num(r.lng),
     notes: String(r.notes || '')
@@ -399,21 +425,26 @@ function normalize(r, i) {
 const seedCopy = () => SEED.restaurants.map(normalize);
 let data = (canEdit && store.load() || SEED.restaurants).map(normalize);
 const hasLoc = r => r.lat !== null && r.lng !== null;
+const mapsUrl = r => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([r.name, r.city, r.country].filter(Boolean).join(', '));
 const byId = id => data.find(r => r.id === id);
 
 /* ---------- state ---------- */
-const f = { q: '', stars: new Set(), country: '', city: '', year: '' };
+const f = { q: '', stars: new Set(), country: '', city: '', year: '', cuisine: '', fav: false };
+function resetFilters() { f.q = ''; f.stars.clear(); f.country = ''; f.city = ''; f.year = ''; f.cuisine = ''; f.fav = false; }
 let sort = 'place';
 let metric = 'stars';
+let facet = 'country';
 let selected = null;
-const isFiltered = () => !!(f.q || f.stars.size || f.country || f.city || f.year);
+const isFiltered = () => !!(f.q || f.stars.size || f.country || f.city || f.year || f.cuisine || f.fav);
 function matches(r) {
   if (f.stars.size && !f.stars.has(r.stars)) return false;
   if (f.country && r.country !== f.country) return false;
   if (f.city && r.city !== f.city) return false;
   if (f.year && String(r.year) !== f.year) return false;
+  if (f.cuisine && r.cuisine !== f.cuisine) return false;
+  if (f.fav && !r.fav) return false;
   if (f.q) {
-    const hay = (r.name + ' ' + r.city + ' ' + r.country + ' ' + r.notes).toLowerCase();
+    const hay = (r.name + ' ' + r.city + ' ' + r.country + ' ' + r.cuisine + ' ' + r.chef + ' ' + r.notes).toLowerCase();
     if (!hay.includes(f.q.toLowerCase())) return false;
   }
   return true;
@@ -458,10 +489,13 @@ function renderHero() {
     return `<button type="button" class="chip" data-stars="${s}" aria-pressed="${f.stars.has(s)}" title="${nRest(n)}, ${nStars(n * s)}"><span class="swatch s${s}"></span>${STAR_NAME[s]}<span class="n">${byStars ? n * s : n}</span></button>`;
   }).join('');
 
-  // countries: bar follows the chosen measure, both numbers always shown
+  // breakdown by country or cuisine: bar follows the chosen measure, both numbers always shown
+  const key = facet === 'cuisine' ? 'cuisine' : 'country';
+  $('#facetTitle').textContent = key === 'cuisine' ? 'By cuisine' : 'By country or region';
+  $$('#facet button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.facet === facet)));
   const m = new Map();
   data.forEach(r => {
-    const k = r.country || '';
+    const k = r[key] || '';
     const o = m.get(k) || { n: 0, stars: 0, by: { 1: 0, 2: 0, 3: 0 } };
     o.n++; o.stars += r.stars; o.by[r.stars]++; m.set(k, o);
   });
@@ -469,7 +503,7 @@ function renderHero() {
   const rows = [...m].sort((a, b) => val(b[1]) - val(a[1]) || b[1].stars - a[1].stars || a[0].localeCompare(b[0]));
   const max = rows.length ? val(rows[0][1]) : 1;
   $('#countries').innerHTML = rows.map(([k, o]) =>
-    `<li><button type="button" class="crow${f.country === k && k ? ' is-on' : ''}${f.country && f.country !== k ? ' is-dim' : ''}" data-country="${esc(k)}" aria-pressed="${f.country === k && !!k}" aria-label="${esc(k || 'Not set')}: ${nRest(o.n)}, ${nStars(o.stars)}">` +
+    `<li><button type="button" class="crow${f[key] === k && k ? ' is-on' : ''}${f[key] && f[key] !== k ? ' is-dim' : ''}" data-value="${esc(k)}" aria-pressed="${f[key] === k && !!k}" aria-label="${esc(k || 'Not set')}: ${nRest(o.n)}, ${nStars(o.stars)}">` +
     `<span class="cname">${esc(k || 'Not set')}</span>` +
     `<span><span class="cbar" style="width:${(val(o) / max * 100).toFixed(1)}%">${[3, 2, 1].filter(s => o.by[s]).map(s => `<i class="s${s}" style="flex:${o.by[s] * (byStars ? s : 1)} 0 0"></i>`).join('')}</span></span>` +
     `<span class="cnum${byStars ? '' : ' is-main'}">${o.n}</span><span class="cnum${byStars ? ' is-main' : ''}">${o.stars}</span></button></li>`).join('');
@@ -484,6 +518,13 @@ function renderToolbar() {
   const ct = countBy(pool, 'city');
   if (f.city && !ct.has(f.city)) f.city = '';
   $('#fCity').innerHTML = opt('', 'All places', f.city) + [...ct].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => opt(k, k, f.city)).join('');
+  const cu = countBy(data.filter(r => r.cuisine), 'cuisine');
+  if (f.cuisine && !cu.has(f.cuisine)) f.cuisine = '';
+  $('#fCuisine').innerHTML = opt('', 'All cuisines', f.cuisine) + [...cu].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => opt(k, k, f.cuisine)).join('');
+  $('#fCuisine').classList.toggle('is-set', !!f.cuisine);
+  if (f.fav && !data.some(r => r.fav)) f.fav = false;
+  $('#fFav').hidden = !data.some(r => r.fav);
+  $('#fFav').setAttribute('aria-pressed', String(f.fav));
   const ys = [...new Set(data.map(r => r.year).filter(Boolean))].sort((a, b) => b - a);
   $('#fYear').innerHTML = opt('', 'All years', f.year) + ys.map(y => opt(y, y, f.year)).join('');
   $('#fSort').value = sort;
@@ -520,6 +561,11 @@ function renderList() {
     rows.sort((a, b) => (b.year || 0) - (a.year || 0) || b.stars - a.stars || cmpName(a, b));
     keyOf = r => String(r.year);
     labelOf = r => `<b>${r.year || 'Year not set'}</b>`;
+  } else if (sort === 'cuisine') {
+    const uN = countBy(data, 'cuisine');
+    rows.sort((a, b) => (uN.get(b.cuisine) - uN.get(a.cuisine)) || a.cuisine.localeCompare(b.cuisine) || b.stars - a.stars || cmpName(a, b));
+    keyOf = r => r.cuisine;
+    labelOf = r => `<b>${esc(r.cuisine || 'Cuisine not set')}</b>`;
   } else if (sort === 'stars') {
     rows.sort((a, b) => b.stars - a.stars || cmpName(a, b));
     keyOf = r => String(r.stars);
@@ -540,12 +586,14 @@ function rowHtml(r) {
   const sel = r.id === selected;
   const acts = sel ? `<div class="row-acts">` +
     (hasLoc(r) ? `<button class="btn only-small" type="button" data-act="locate" data-id="${esc(r.id)}">Map</button>` : '') +
+    `<a class="btn" href="${esc(mapsUrl(r))}" target="_blank" rel="noopener">Google Maps</a>` +
+    `<button class="btn edit-only" type="button" data-act="fav" data-id="${esc(r.id)}" aria-pressed="${r.fav}">${r.fav ? '♥ Favorite' : '♡ Favorite'}</button>` +
     `<button class="btn edit-only" type="button" data-act="edit" data-id="${esc(r.id)}">Edit</button>` +
     `<button class="btn danger edit-only" type="button" data-act="delete" data-id="${esc(r.id)}">Delete</button></div>` : '';
   return `<li class="${sel ? 'is-sel' : ''}" data-row="${esc(r.id)}"><button type="button" class="row" data-id="${esc(r.id)}" aria-pressed="${sel}">` +
     `<span class="st" role="img" aria-label="${STAR_NAME[r.stars]}">${starGlyphs(r.stars)}</span>` +
-    `<span class="nm">${esc(r.name)}${r.notes ? `<span class="nt">${esc(r.notes)}</span>` : ''}</span>` +
-    `<span class="ct">${esc(r.city)}</span><span class="yy">${r.year || ''}</span></button>${acts}</li>`;
+    `<span class="nm">${esc(r.name)}${r.fav ? '<span class="heart" role="img" aria-label="Favorite">♥</span>' : ''}${r.chef ? `<span class="nt">Chef ${esc(r.chef)}</span>` : ''}${r.notes ? `<span class="nt">${esc(r.notes)}</span>` : ''}</span>` +
+    `<span class="cu">${esc(r.cuisine)}</span><span class="ct">${esc(r.city)}</span><span class="yy">${r.year || ''}</span></button>${acts}</li>`;
 }
 
 /* ---------- map ---------- */
@@ -608,7 +656,7 @@ function initMap() {
 }
 function popupHtml(r) {
   const where = [r.city, r.country].filter(Boolean).join(', ');
-  return `<div class="pop"><b>${esc(r.name)}</b><span>${starGlyphs(r.stars)} ${STAR_NAME[r.stars]}</span><span>${esc(where)}${r.year ? (where ? ', ' : '') + r.year : ''}</span>${r.notes ? `<p>${esc(r.notes)}</p>` : ''}</div>`;
+  return `<div class="pop"><b>${esc(r.name)}${r.fav ? '<span class="heart" role="img" aria-label="Favorite">♥</span>' : ''}</b><span>${starGlyphs(r.stars)} ${STAR_NAME[r.stars]}${r.cuisine ? ', ' + esc(r.cuisine) : ''}</span><span>${esc(where)}${r.year ? (where ? ', ' : '') + r.year : ''}</span>${r.chef ? `<span>Chef ${esc(r.chef)}</span>` : ''}${r.notes ? `<p>${esc(r.notes)}</p>` : ''}<a href="${esc(mapsUrl(r))}" target="_blank" rel="noopener">Open in Google Maps</a></div>`;
 }
 function placeLabel(rs) {
   const cities = [...new Set(rs.map(r => r.city).filter(Boolean))];
@@ -731,7 +779,7 @@ function applyFilter() {
   if (!cur || !matches(cur)) { selected = null; if (map) map.closePopup(); }
   renderAll(true);
 }
-function clearFilters() { f.q = ''; f.stars.clear(); f.country = ''; f.city = ''; f.year = ''; applyFilter(); }
+function clearFilters() { resetFilters(); applyFilter(); }
 function renderFoot() {
   const d = new Date(savedAt);
   const day = isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -779,15 +827,17 @@ const form = new Proxy({}, { get: (_, k) => formEl.elements.namedItem(k) });
 let editingId = null;
 function openEdit(id) {
   editingId = id || null;
-  const r = id ? byId(id) : { name: '', stars: 1, city: f.city, country: f.country, year: new Date().getFullYear(), lat: null, lng: null, notes: '' };
+  const r = id ? byId(id) : { name: '', stars: 1, city: f.city, country: f.country, cuisine: f.cuisine, chef: '', fav: false, year: new Date().getFullYear(), lat: null, lng: null, notes: '' };
   $('#dlgTitle').textContent = id ? 'Edit restaurant' : 'Add restaurant';
   form.name.value = r.name; form.city.value = r.city; form.country.value = r.country;
   form.year.value = r.year || ''; form.notes.value = r.notes;
+  form.cuisine.value = r.cuisine; form.chef.value = r.chef; form.fav.checked = !!r.fav;
   form.lat.value = r.lat ?? ''; form.lng.value = r.lng ?? '';
   form.stars.value = String(r.stars);
   $('#formErr').textContent = ''; $('#locMsg').textContent = '';
   $('#cityList').innerHTML = [...new Set(data.map(x => x.city).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join('');
   $('#countryList').innerHTML = [...new Set(data.map(x => x.country).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join('');
+  $('#cuisineList').innerHTML = [...new Set(data.map(x => x.cuisine).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join('');
   dlg.showModal();
   form.name.focus();
 }
@@ -805,18 +855,23 @@ function saveForm() {
   const old = editingId ? byId(editingId) : null;
   const rec = normalize({
     id: old ? old.id : 'r' + Date.now().toString(36),
-    name, stars: form.stars.value, city: form.city.value, country: form.country.value, year, lat, lng, notes: form.notes.value.trim()
+    name, stars: form.stars.value, city: form.city.value, country: form.country.value, cuisine: form.cuisine.value, chef: form.chef.value, fav: form.fav.checked, year, lat, lng, notes: form.notes.value.trim()
   }, 0);
   if (old) data = data.map(r => r.id === old.id ? rec : r); else data = [...data, rec];
   dlg.close();
   const ok = commit();
-  if (!matches(rec)) { f.q = ''; f.stars.clear(); f.country = ''; f.city = ''; f.year = ''; }
+  if (!matches(rec)) resetFilters();
   selected = rec.id;
   renderAll(false);
   if (ok) toast(old ? `Saved "${rec.name}"` : `Added "${rec.name}"`);
   const row = $(`[data-row="${CSS.escape(rec.id)}"]`);
   if (row && !isHidden($('#list'))) row.scrollIntoView({ block: 'nearest' });
   showOnMap(rec.id, true);
+}
+function toggleFav(id) {
+  data = data.map(r => r.id === id ? { ...r, fav: !r.fav } : r);
+  commit(); renderAll(false);
+  refocus(`[data-act="fav"][data-id="${CSS.escape(id)}"]`);
 }
 function removeOne(id) {
   const r = byId(id); if (!r) return;
@@ -909,8 +964,14 @@ $('#legend').addEventListener('click', e => {
   const s = +c.dataset.stars; f.stars.has(s) ? f.stars.delete(s) : f.stars.add(s); applyFilter(); refocus(`.chip[data-stars="${s}"]`);
 });
 $('#countries').addEventListener('click', e => {
-  const c = e.target.closest('.crow'); if (!c || !c.dataset.country) return;
-  const k = c.dataset.country; f.country = f.country === k ? '' : k; f.city = ''; applyFilter(); refocus(`.crow[data-country="${CSS.escape(k)}"]`);
+  const c = e.target.closest('.crow'); if (!c || !c.dataset.value) return;
+  const k = c.dataset.value, key = facet === 'cuisine' ? 'cuisine' : 'country';
+  f[key] = f[key] === k ? '' : k; if (key === 'country') f.city = '';
+  applyFilter(); refocus(`.crow[data-value="${CSS.escape(k)}"]`);
+});
+$('#facet').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  facet = b.dataset.facet; renderHero(); refocus(`#facet [data-facet="${facet}"]`);
 });
 let qTimer = 0;
 $('#q').addEventListener('input', e => {
@@ -925,6 +986,8 @@ $('#q').addEventListener('input', e => {
 $('#fCountry').addEventListener('change', e => { f.country = e.target.value; f.city = ''; applyFilter(); });
 $('#fCity').addEventListener('change', e => { f.city = e.target.value; applyFilter(); });
 $('#fYear').addEventListener('change', e => { f.year = e.target.value; applyFilter(); });
+$('#fCuisine').addEventListener('change', e => { f.cuisine = e.target.value; applyFilter(); });
+$('#fFav').addEventListener('click', () => { f.fav = !f.fav; applyFilter(); refocus('#fFav'); });
 $('#fSort').addEventListener('change', e => { sort = e.target.value; renderList(); });
 $('#clearBtn').addEventListener('click', clearFilters);
 $('.viewsw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); });
@@ -935,6 +998,7 @@ $('#list').addEventListener('click', e => {
     if (act.dataset.act === 'clear') clearFilters();
     else if (act.dataset.act === 'edit') openEdit(id);
     else if (act.dataset.act === 'delete') removeOne(id);
+    else if (act.dataset.act === 'fav') toggleFav(id);
     else if (act.dataset.act === 'locate') { setView('map'); $('#mapwrap').scrollIntoView({ block: 'nearest' }); }
     return;
   }
