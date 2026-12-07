@@ -128,6 +128,7 @@ select.field.is-set{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--
 .row .st{font-size:11px;letter-spacing:1px;line-height:1.9;color:var(--accent)}
 .row .nm{font:400 17px/1.35 var(--serif);overflow-wrap:anywhere}
 .row .nt{display:block;font:400 13px/1.4 var(--sans);color:var(--ink-2);margin-top:2px;white-space:pre-wrap}
+.row .nt.note{font-style:italic}
 .row .cu,.row .ct,.row .yy{color:var(--ink-2);font-size:13px;white-space:nowrap}
 .heart{color:var(--gilt);font-size:13px;margin-left:7px}
 .row .yy{font-variant-numeric:tabular-nums}
@@ -592,7 +593,7 @@ function rowHtml(r) {
     `<button class="btn danger edit-only" type="button" data-act="delete" data-id="${esc(r.id)}">Delete</button></div>` : '';
   return `<li class="${sel ? 'is-sel' : ''}" data-row="${esc(r.id)}"><button type="button" class="row" data-id="${esc(r.id)}" aria-pressed="${sel}">` +
     `<span class="st" role="img" aria-label="${STAR_NAME[r.stars]}">${starGlyphs(r.stars)}</span>` +
-    `<span class="nm">${esc(r.name)}${r.fav ? '<span class="heart" role="img" aria-label="Favorite">♥</span>' : ''}${r.chef ? `<span class="nt">Chef ${esc(r.chef)}</span>` : ''}${r.notes ? `<span class="nt">${esc(r.notes)}</span>` : ''}</span>` +
+    `<span class="nm">${esc(r.name)}${r.fav ? '<span class="heart" role="img" aria-label="Favorite">♥</span>' : ''}${r.chef ? `<span class="nt">${esc(r.chef)}</span>` : ''}${r.notes ? `<span class="nt note">${esc(r.notes)}</span>` : ''}</span>` +
     `<span class="cu">${esc(r.cuisine)}</span><span class="ct">${esc(r.city)}</span><span class="yy">${r.year || ''}</span></button>${acts}</li>`;
 }
 
