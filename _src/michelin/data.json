@@ -14,7 +14,7 @@
     {"id":"r2","name":"Masayoshi","stars":1,"cuisine":"Sushi","chef":"Masayoshi Baba","city":"Vancouver","country":"Canada","year":2021,"fav":false,"lat":49.24581,"lng":-123.09001,"notes":""},
     {"id":"r3","name":"Published on Main","stars":1,"cuisine":"Contemporary","chef":"Gus Stieffenhofer-Brandson","city":"Vancouver","country":"Canada","year":2022,"fav":false,"lat":49.25285,"lng":-123.10117,"notes":""},
     {"id":"r4","name":"Sumibiyaki Arashi","stars":1,"cuisine":"Yakitori","chef":"Pete Ho","city":"Vancouver","country":"Canada","year":2026,"fav":false,"lat":49.26297,"lng":-123.09746,"notes":""},
-    {"id":"r5","name":"唐阁","stars":2,"cuisine":"Chinese","chef":"Tony Su","city":"上海","country":"China","year":2024,"fav":false,"lat":31.22373,"lng":121.46989,"notes":""},
+    {"id":"r5","name":"唐阁","stars":2,"cuisine":"Chinese","chef":"苏巍青","city":"上海","country":"China","year":2024,"fav":false,"lat":31.22373,"lng":121.46989,"notes":""},
     {"id":"r6","name":"遇外滩","stars":1,"cuisine":"Chinese","chef":"陈志评","city":"上海","country":"China","year":2026,"fav":false,"lat":31.22827,"lng":121.49386,"notes":""},
     {"id":"r7","name":"新荣记(新源南路)","stars":3,"cuisine":"Chinese","chef":"张勇","city":"北京","country":"China","year":2024,"fav":false,"lat":39.94638,"lng":116.45067,"notes":""},
     {"id":"r8","name":"美‧大董","stars":1,"cuisine":"Chinese","chef":"董振祥","city":"北京","country":"China","year":2024,"fav":false,"lat":39.93088,"lng":116.42454,"notes":""},
