@@ -17,7 +17,7 @@
     {"id":"r5","name":"唐阁","stars":2,"cuisine":"Chinese","chef":"Tony Su","city":"上海","country":"China","year":2024,"fav":false,"lat":31.22373,"lng":121.46989,"notes":""},
     {"id":"r6","name":"遇外滩","stars":1,"cuisine":"Chinese","chef":"陈志评","city":"上海","country":"China","year":2026,"fav":false,"lat":31.22827,"lng":121.49386,"notes":""},
     {"id":"r7","name":"新荣记(新源南路)","stars":3,"cuisine":"Chinese","chef":"张勇","city":"北京","country":"China","year":2024,"fav":false,"lat":39.94638,"lng":116.45067,"notes":""},
-    {"id":"r8","name":"美‧大董","stars":1,"cuisine":"Chinese","chef":"Dong Zhenxiang","city":"北京","country":"China","year":2024,"fav":false,"lat":39.93088,"lng":116.42454,"notes":""},
+    {"id":"r8","name":"美‧大董","stars":1,"cuisine":"Chinese","chef":"董振祥","city":"北京","country":"China","year":2024,"fav":false,"lat":39.93088,"lng":116.42454,"notes":""},
     {"id":"r9","name":"金沙厅","stars":1,"cuisine":"Chinese","chef":"王勇","city":"杭州","country":"China","year":2025,"fav":true,"lat":30.25376,"lng":120.12407,"notes":""},
     {"id":"r10","name":"Epicure","stars":3,"cuisine":"French","chef":"Éric Frechon","city":"Paris","country":"France","year":2023,"fav":false,"lat":48.87172,"lng":2.3148,"notes":""},
     {"id":"r11","name":"L'Ambroisie","stars":3,"cuisine":"French","chef":"Shintaro Awa","city":"Paris","country":"France","year":2025,"fav":false,"lat":48.85541,"lng":2.3643,"notes":""},
