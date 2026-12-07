@@ -17,7 +17,7 @@ if (!template.includes('__SEED__')) throw new Error('template.html is missing th
 
 const exportedAt = new Date().toISOString();
 const page = readonly => template.replace('__SEED__', () =>
-  JSON.stringify({ version: 1, exportedAt, readonly, restaurants }).replace(/</g, '\\u003c'));
+  JSON.stringify({ version: 1, exportedAt, readonly, goals: raw.goals || [], collections: raw.collections || [], restaurants }).replace(/</g, '\\u003c'));
 
 mkdirSync(join(root, 'michelin'), { recursive: true });
 writeFileSync(join(root, 'michelin', 'index.html'), page(true));

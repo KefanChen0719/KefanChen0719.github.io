@@ -21,6 +21,15 @@ This folder starts with an underscore, so GitHub Pages does not publish it.
 Open `michelin.html` locally. It has Add, Edit and Delete, and saves changes in that browser only.
 When done, choose Data, then Export backup, and replace `data.json` with the downloaded file. Then build and push as above.
 
+## Progress section
+
+`data.json` also holds what the Progress section shows:
+
+- `goals`: a target for one of three counts from your own records. `metric` is `stars`, `threeStar` or `countries`.
+- `collections`: a titled list of restaurant names taken from the guide, with the date the list was taken (`asOf`).
+  A name counts as visited when it matches the name of one of your restaurants (case, accents and punctuation are ignored).
+  These lists go out of date when a new guide comes out; replace `members` and `asOf` then.
+
 ## Notes
 
 - `stars` is 1, 2 or 3. `lat` and `lng` can be `null` if the place should not appear on the map.

@@ -1,5 +1,14 @@
 {
   "version": 1,
+  "goals": [
+    {"metric": "stars", "title": "Stars", "target": 150},
+    {"metric": "threeStar", "title": "Three-star restaurants", "target": 25},
+    {"metric": "countries", "title": "Countries and regions", "target": 10}
+  ],
+  "collections": [
+    {"title": "Three-star restaurants in the United States", "asOf": "December 2026", "members": ["Addison", "Atelier Crenn", "Benu", "Californios", "Eleven Madison Park", "Enclos", "Jungsik", "Le Bernardin", "Per Se", "Providence", "Quince", "SingleThread", "Smyth", "Somni", "Sushi Sho", "The French Laundry"]},
+    {"title": "Starred restaurants in Vancouver", "asOf": "December 2026", "members": ["AnnaLena", "Burdock & Co", "iDen & QuanJuDe Beijing Duck House", "Kissa Tanto", "Masayoshi", "Okeya Kyujiro", "Published on Main", "St. Lawrence", "Sumibiyaki Arashi", "Sushi Hyun", "Sushi Masuda"]}
+  ],
   "restaurants": [
     {"id":"r1","name":"iDen & QuanJuDe Beijing Duck House","stars":1,"cuisine":"Chinese","chef":"Allen Ren","city":"Vancouver","country":"Canada","year":2022,"fav":false,"lat":49.2602,"lng":-123.11469,"notes":""},
     {"id":"r2","name":"Masayoshi","stars":1,"cuisine":"Sushi","chef":"Masayoshi Baba","city":"Vancouver","country":"Canada","year":2021,"fav":false,"lat":49.24581,"lng":-123.09001,"notes":""},
