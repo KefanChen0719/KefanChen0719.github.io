@@ -16,7 +16,10 @@ if (!Array.isArray(restaurants) || !restaurants.length) throw new Error('data.js
 if (!template.includes('__SEED__')) throw new Error('template.html is missing the __SEED__ placeholder');
 
 const exportedAt = new Date().toISOString();
-const page = readonly => template.replace('__SEED__', () =>
+const starTotal = restaurants.reduce((sum, r) => sum + r.stars, 0);
+const countries = new Set(restaurants.map(r => r.country).filter(Boolean)).size;
+const summary = `${restaurants.length} Michelin-starred restaurants visited, ${starTotal} stars, ${countries} countries and regions. By year, place, cuisine and chef, with a map.`;
+const page = readonly => template.replaceAll('__SUMMARY__', summary).replace('__SEED__', () =>
   JSON.stringify({ version: 1, exportedAt, readonly, goals: raw.goals || [], collections: raw.collections || [], restaurants }).replace(/</g, '\\u003c'));
 
 mkdirSync(join(root, 'michelin'), { recursive: true });

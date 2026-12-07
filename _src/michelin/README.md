@@ -30,6 +30,21 @@ When done, choose Data, then Export backup, and replace `data.json` with the dow
   A name counts as visited when it matches the name of one of your restaurants (case, accents and punctuation are ignored).
   These lists go out of date when a new guide comes out; replace `members` and `asOf` then.
 
+## Tests
+
+`test/run.mjs` opens the built files in a headless browser and checks about a hundred things: the totals,
+filters, search, favorites, Progress, add/edit/delete, import/export, the published copy, and the small-screen layout.
+It does not need the network; map calls go to a stand-in for Leaflet, so it checks the map logic but not how the real map looks.
+
+    node _src/michelin/build.mjs && node _src/michelin/test/run.mjs
+
+It needs Playwright (`npm i playwright`). Run it after changing `template.html`.
+
+## Icons and share preview
+
+`assets.py` regenerates the favicon files at the site root and `michelin/og.png`, the picture shown when the link is shared.
+The page's address is written into `template.html` (`og:url`, `og:image`); change it there if the site moves to its own domain.
+
 ## Notes
 
 - `stars` is 1, 2 or 3. `lat` and `lng` can be `null` if the place should not appear on the map.
