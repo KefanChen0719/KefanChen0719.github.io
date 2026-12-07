@@ -436,6 +436,7 @@ let sort = 'place';
 let metric = 'stars';
 let facet = 'country';
 let selected = null;
+const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const isFiltered = () => !!(f.q || f.stars.size || f.country || f.city || f.year || f.cuisine || f.fav);
 function matches(r) {
   if (f.stars.size && !f.stars.has(r.stars)) return false;
@@ -445,8 +446,12 @@ function matches(r) {
   if (f.cuisine && r.cuisine !== f.cuisine) return false;
   if (f.fav && !r.fav) return false;
   if (f.q) {
-    const hay = (r.name + ' ' + r.city + ' ' + r.country + ' ' + r.cuisine + ' ' + r.chef + ' ' + r.notes).toLowerCase();
-    if (!hay.includes(f.q.toLowerCase())) return false;
+    // Each word typed must start a word in the record ("sushi" finds Sushi Shin, not chef Atsushi); accents are ignored.
+    const hay = fold(r.name + ' ' + r.city + ' ' + r.country + ' ' + r.cuisine + ' ' + r.chef + ' ' + r.notes);
+    const hit = fold(f.q).split(/\s+/).filter(Boolean).every(t => /[^\x00-\x7f]/.test(t)
+      ? hay.includes(t)
+      : new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(hay));
+    if (!hit) return false;
   }
   return true;
 }
