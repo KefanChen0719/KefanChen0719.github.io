@@ -44,7 +44,6 @@ W, H = 1200, 630
 im = Image.new("RGB", (W, H), WHITE)
 d = ImageDraw.Draw(im)
 d.text((80, 84), "My Michelin Stars", font=ImageFont.truetype(SERIF, 92), fill=INK)
-d.text((84, 214), "Kefan Chen", font=ImageFont.truetype(SANS, 34), fill=INK2)
 years = sorted({r["year"] for r in data if r["year"]})
 lo, hi = years[0], years[-1]
 cols = hi - lo + 1
