@@ -34,7 +34,7 @@
     {"id":"r22","name":"Sobahouse Konjiki Hototogisu","stars":1,"cuisine":"Ramen","chef":"Atsushi Yamamoto","city":"Tokyo","country":"Japan","year":2022,"fav":false,"lat":35.68881,"lng":139.70829,"notes":""},
     {"id":"r23","name":"Yakitori Omino","stars":1,"cuisine":"Yakitori","chef":"Masayoshi Omino","city":"Tokyo","country":"Japan","year":2022,"fav":false,"lat":35.70993,"lng":139.8159,"notes":""},
     {"id":"r24","name":"DiverXO","stars":3,"cuisine":"Contemporary","chef":"Dabiz Muñoz","city":"Madrid","country":"Spain","year":2025,"fav":false,"lat":40.45839,"lng":-3.68597,"notes":""},
-    {"id":"r25","name":"態芮","stars":3,"cuisine":"French","chef":"何順凱","city":"台北","country":"Taiwan","year":2025,"fav":false,"lat":25.08278,"lng":121.55925,"notes":""},
+    {"id":"r25","name":"態芮","stars":3,"cuisine":"French","chef":"何順凱","city":"臺北","country":"Taiwan","year":2025,"fav":false,"lat":25.08278,"lng":121.55925,"notes":""},
     {"id":"r26","name":"Brat","stars":1,"cuisine":"British","chef":"Tomos Parry","city":"London","country":"United Kingdom","year":2022,"fav":false,"lat":51.52427,"lng":-0.07669,"notes":""},
     {"id":"r27","name":"Hélène Darroze at The Connaught","stars":3,"cuisine":"French","chef":"Hélène Darroze","city":"London","country":"United Kingdom","year":2022,"fav":false,"lat":51.51018,"lng":-0.15022,"notes":""},
     {"id":"r28","name":"Lyle’s","stars":1,"cuisine":"British","chef":"James Lowe","city":"London","country":"United Kingdom","year":2022,"fav":false,"lat":51.52378,"lng":-0.07639,"notes":""},
