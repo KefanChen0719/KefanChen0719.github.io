@@ -560,7 +560,7 @@ function renderProgress() {
       `<div class="blocks">` +
       done.map(m => `<button type="button" class="blk on" data-id="${esc(m.r.id)}" title="${esc(m.n)}" aria-label="${esc(m.n)}, visited"></button>`).join('') +
       todo.map(m => `<span class="blk" title="${esc(m.n)}"></span>`).join('') + `</div>` +
-      `<p class="pg-note">${todo.length ? 'Still to visit: ' + esc(todo.map(m => m.n).join(', ')) + '.' : 'All visited.'}${c.asOf ? ' Guide list as of ' + esc(c.asOf) + '.' : ''}</p></div>`;
+      `<p class="pg-note">${todo.length ? 'Still to visit: ' + esc(todo.map(m => m.n).join(', ')) + '.' : 'All visited.'}</p></div>`;
   }).join('');
 }
 

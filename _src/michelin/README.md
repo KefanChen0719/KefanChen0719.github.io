@@ -26,7 +26,7 @@ When done, choose Data, then Export backup, and replace `data.json` with the dow
 `data.json` also holds what the Progress section shows:
 
 - `goals`: a target for one of three counts from your own records. `metric` is `stars`, `threeStar` or `countries`.
-- `collections`: a titled list of restaurant names taken from the guide, with the date the list was taken (`asOf`).
+- `collections`: a titled list of restaurant names taken from the guide. `asOf` records when the list was taken; it is not shown on the page.
   A name counts as visited when it matches the name of one of your restaurants (case, accents and punctuation are ignored).
   These lists go out of date when a new guide comes out; replace `members` and `asOf` then.
 
