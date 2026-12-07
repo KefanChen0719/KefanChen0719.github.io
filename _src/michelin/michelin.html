@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Michelin Stars</title>
+<meta name="description" content="The Michelin-starred restaurants I have visited, by year, country and stars, with a map.">
+<style>
+:root{
+  --surface:#FFFFFF; --bg:#F1F4F9; --ink:#111B3D; --ink-2:#56617D; --line:#DAE0EB;
+  --accent:#1E3FAE; --accent-ink:#FFFFFF; --gilt:#B07F2C; --danger:#A32B2B;
+  --s1:#8FA8EE; --s2:#4466D6; --s3:#172A80;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --sans:"Avenir Next","Avenir","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --u:7px; --tb-h:64px; --pad:clamp(16px,4vw,56px);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --surface:#141D38; --bg:#1C2647; --ink:#E9EDF7; --ink-2:#9AA6C4; --line:#2C3862;
+    --accent:#9DB2FF; --accent-ink:#0B1226; --gilt:#E0BB72; --danger:#FF9C9C;
+    --s1:#3A4FA8; --s2:#6C86E8; --s3:#C3D0FF;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:15px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;gap:12px;padding:20px var(--pad);border-bottom:1px solid var(--line)}
+.brand{font:italic 400 20px/1 var(--serif);margin:0 auto 0 0;white-space:nowrap}
+.brand .home{display:none;color:var(--ink-2)}
+.brand a.home{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.brand a.home:hover{color:var(--accent)}
+body.readonly .brand .home{display:inline}
+.btn{white-space:nowrap;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;line-height:1.3}
+.btn:hover{border-color:var(--ink-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.danger{color:var(--danger)}
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:250px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(17,27,61,.18)}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px}
+.menu button:hover{background:var(--bg)}
+.menu small{display:block;color:var(--ink-2);font-size:12px}
+body.readonly .edit-only{display:none!important}
+
+/* ---------- overview ---------- */
+.hero{padding:clamp(32px,5vw,64px) var(--pad) clamp(32px,4vw,56px)}
+.hero h1{font:400 clamp(36px,5.6vw,72px)/1.08 var(--serif);margin:0;letter-spacing:-.01em}
+.hero h1 span{white-space:nowrap}
+.hero .sub{font:italic 400 clamp(17px,1.7vw,21px)/1.5 var(--serif);color:var(--ink-2);margin:12px 0 0}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:clamp(28px,3.5vw,44px);padding-top:18px;border-top:1px solid var(--line)}
+.segctl{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.segctl button{border:0;background:none;border-radius:999px;padding:5px 16px;color:var(--ink-2)}
+.segctl button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(17,27,61,.18)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px 6px 10px}
+.chip:hover{border-color:var(--ink-2)}
+.chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.chip .n{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.swatch{width:12px;height:12px;border-radius:3px;flex:none}
+
+.charts{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:clamp(32px,6vw,96px);margin-top:28px}
+.charts h2{font:600 15px/1.4 var(--sans);margin:0}
+.cap-note{color:var(--ink-2);font-size:13px;margin:12px 0 0;max-width:46em}
+
+.chart{display:flex;align-items:flex-end;margin-top:20px;min-height:236px}
+.chart.by-rest{--u:13px}
+.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.col .cap{font:600 13px/1 var(--sans);font-variant-numeric:tabular-nums;margin-bottom:6px;min-height:13px}
+.stack{display:flex;flex-direction:column-reverse;gap:2px;align-items:center;width:100%}
+.seg{display:block;width:24px;height:calc(var(--n)*var(--u) - 2px);padding:0;border:0;border-radius:0}
+.stack .seg:last-child{border-radius:4px 4px 0 0}
+.seg.s1,.cbar .s1,.swatch.s1{background:var(--s1)}
+.seg.s2,.cbar .s2,.swatch.s2{background:var(--s2)}
+.seg.s3,.cbar .s3,.swatch.s3{background:var(--s3)}
+.seg.is-dim{opacity:.18}
+.seg:hover,.seg.is-sel{outline:2px solid var(--gilt);outline-offset:1px;position:relative;z-index:1}
+.yr{width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 0 6px;color:var(--ink-2);font-size:13px;font-variant-numeric:tabular-nums}
+.yr:hover{color:var(--ink)}
+.col.is-on .yr{color:var(--ink);font-weight:700;box-shadow:inset 0 2px 0 var(--accent)}
+.yr .y2{display:none}
+
+.chead,.crow{display:grid;grid-template-columns:minmax(96px,150px) minmax(40px,1fr) 84px 44px;align-items:center;gap:12px}
+.chead{margin-top:14px;padding:0 0 6px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.chead span,.crow .cnum{text-align:right}
+.countries{list-style:none;margin:6px 0 0;padding:0}
+.crow{width:calc(100% + 16px);border:0;background:none;padding:7px 8px;margin:0 -8px;border-radius:8px;text-align:left}
+.crow:hover{background:var(--bg)}
+.crow.is-dim{opacity:.45}
+.crow.is-on .cname{font-weight:700}
+.cname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar{display:flex;gap:2px;height:8px;min-width:6px}
+.cbar i{display:block;height:100%;min-width:3px}
+.cbar i:last-child{border-radius:0 4px 4px 0}
+.cnum{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.cnum.is-main{color:var(--ink);font-weight:600}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px var(--pad);background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.field{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;min-width:0}
+.field:hover{border-color:var(--ink-2)}
+#q{flex:1 1 200px;max-width:320px}
+select.field{padding-right:10px;max-width:11.5em}
+select.field.is-set{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.summary{margin-left:auto;color:var(--ink-2);font-size:14px;white-space:nowrap}
+.linkbtn{border:0;background:none;padding:4px 2px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.viewsw{display:none}
+
+/* ---------- list + map ---------- */
+.explore{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,42%);gap:clamp(24px,3.5vw,56px);padding:0 var(--pad);align-items:start}
+.listwrap{padding:6px 0 64px;min-width:0;columns:290px 2;column-gap:48px}
+.grp{break-inside:avoid;padding-top:20px}
+.group{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line);font:400 13px/1.4 var(--sans);color:var(--ink-2)}
+.group b{color:var(--ink);font:600 15px/1.4 var(--sans)}
+.group .gn{margin-left:auto;font-variant-numeric:tabular-nums}
+.rows{list-style:none;margin:0 -10px;padding:0}
+.rows li{position:relative;border-radius:8px}
+.row{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto auto;align-items:baseline;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:8px}
+.row:hover{background:var(--bg)}
+.row .st{font-size:11px;letter-spacing:1px;line-height:1.9;color:var(--accent)}
+.row .nm{font:400 17px/1.35 var(--serif);overflow-wrap:anywhere}
+.row .nt{display:block;font:400 13px/1.4 var(--sans);color:var(--ink-2);margin-top:2px;white-space:pre-wrap}
+.row .ct,.row .yy{color:var(--ink-2);font-size:13px;white-space:nowrap}
+.row .yy{font-variant-numeric:tabular-nums}
+.rows[data-sort="place"] .ct,.rows[data-sort="year"] .yy{display:none}
+li.is-sel{background:var(--bg);box-shadow:inset 3px 0 0 var(--accent)}
+.row-acts{position:absolute;right:6px;top:6px;display:flex;gap:4px;background:var(--bg);padding-left:8px}
+.row-acts .btn{padding:3px 10px;font-size:13px}
+.only-small{display:none}
+.empty{padding:40px 0;color:var(--ink-2)}
+
+.maprail{position:sticky;top:calc(var(--tb-h) + 20px);height:calc(100vh - var(--tb-h) - 40px);min-height:320px;margin:20px 0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.maphead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 14px;font-size:13px;color:var(--ink-2);background:var(--surface);border-bottom:1px solid var(--line)}
+.maphead .key{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.maphead .dot{width:11px;height:11px;border-radius:50%;flex:none}
+.maphead .bub{box-sizing:border-box;width:20px;height:20px;border-radius:50%;flex:none;border:1.5px solid var(--accent);background:var(--surface);color:var(--ink);font:normal 700 11px/17px system-ui,sans-serif;text-align:center}
+.mapbox{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0;background:var(--bg);z-index:0}
+.mapmsg{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;color:var(--ink-2);z-index:2}
+.pickbar{position:absolute;left:12px;right:12px;top:12px;z-index:5;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--surface);padding:10px 14px;border-radius:12px}
+.pickbar span{margin-right:auto}
+.pickbar .linkbtn{color:inherit}
+.maprail.is-picking #map{cursor:crosshair}
+#map .leaflet-container,#map.leaflet-container{font:inherit}
+#map .leaflet-popup-content-wrapper,#map .leaflet-popup-tip{background:var(--surface);color:var(--ink)}
+#map .leaflet-popup-content{margin:12px 16px;font:14px/1.45 var(--sans)}
+#map .leaflet-tooltip{background:var(--ink);color:var(--surface);border:0;border-radius:8px;padding:6px 10px;font:13px/1.35 var(--sans);box-shadow:none}
+#map .leaflet-tooltip::before{display:none}
+#map .leaflet-container a{color:var(--accent)}
+.pop b{display:block;font:400 18px/1.25 var(--serif);margin-bottom:2px}
+.pop span{display:block;color:var(--ink-2);font-size:13px}
+.pop p{margin:6px 0 0;white-space:pre-wrap}
+.pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 0;font:400 15px/1.3 var(--serif);color:var(--ink)}
+.pop button:hover{color:var(--accent)}
+
+/* ---------- tooltip, toast, dialog ---------- */
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--surface);padding:7px 11px;border-radius:8px;font-size:13px;line-height:1.35;max-width:260px}
+#tip b{display:block;font-weight:600}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:12px;max-width:calc(100vw - 32px)}
+#toast .linkbtn{color:inherit;font-weight:700}
+dialog{border:0;border-radius:16px;padding:0;background:var(--surface);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 24px 64px rgba(17,27,61,.35)}
+dialog::backdrop{background:rgba(11,18,38,.5)}
+#form{display:grid;gap:14px;padding:24px}
+#form h2{font:400 26px/1.2 var(--serif);margin:0 0 2px}
+#form label{display:grid;gap:5px;font-size:13px;color:var(--ink-2)}
+#form input:not([type=radio]),#form textarea{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);color:var(--ink);font-size:15px;width:100%}
+#form input:hover,#form textarea:hover{border-color:var(--ink-2)}
+#form fieldset{border:0;padding:0;margin:0;min-width:0}
+#form legend{font-size:13px;color:var(--ink-2);padding:0;margin-bottom:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.starpick{display:flex;gap:8px}
+.starpick label{display:block!important;flex:1;position:relative}
+.starpick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.starpick span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 4px;color:var(--ink);font-size:14px}
+.starpick input:checked + span{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.starpick input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.locacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.locacts .btn{font-size:13px;padding:6px 13px}
+.hint{margin:8px 0 0;font-size:13px;color:var(--ink-2);min-height:1.4em}
+.err{margin:0;color:var(--danger);font-size:14px;min-height:1.4em}
+.dlgacts{display:flex;justify-content:flex-end;gap:10px}
+
+footer{padding:20px var(--pad) 28px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  :root{--u:6px}
+  .top{gap:8px;padding:14px var(--pad)}
+  .brand{font-size:18px}
+  .top .btn{padding:7px 12px;font-size:14px}
+  .legend{margin-left:0}
+  .charts{grid-template-columns:1fr}
+  .chart{min-height:0}
+  .chart.by-rest{--u:11px}
+  .seg{width:18px}
+  .yr .y4{display:none}.yr .y2{display:inline}
+  #q{flex:1 1 100%;max-width:none;order:-2}
+  .filters{display:flex;gap:8px;overflow-x:auto;flex:1 1 100%;order:-1;padding-bottom:2px;scrollbar-width:none}
+  select.field{flex:none}
+  .summary{margin-left:0;margin-right:auto}
+  .viewsw{display:inline-flex}
+  .explore{grid-template-columns:1fr;padding:0;gap:0}
+  .listwrap{padding:0 var(--pad) 48px;columns:auto}
+  .maprail{top:var(--tb-h);margin:0;border:0;border-radius:0;height:calc(100dvh - var(--tb-h))}
+  body[data-view="list"] .maprail{display:none}
+  body[data-view="map"] .listwrap{display:none}
+  .only-small{display:inline-block}
+  .two{grid-template-columns:1fr}
+}
+@media (min-width:901px){.filters{display:contents}}
+@media (prefers-reduced-motion:no-preference){
+  .seg{transition:opacity .15s,height .2s}
+  .crow{transition:opacity .15s}
+  .cbar{transition:width .2s}
+}
+</style>
+</head>
+<body data-view="list">
+
+<header class="top">
+  <p class="brand"><a class="home" href="../">Home</a><span class="home" aria-hidden="true"> / </span>My Michelin Stars</p>
+  <button class="btn primary edit-only" id="addBtn" type="button">Add restaurant</button>
+  <div class="menuwrap edit-only">
+    <button class="btn" id="dataBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dataMenu">Data</button>
+    <div class="menu" id="dataMenu" hidden>
+      <button type="button" data-do="publish">Export site for publishing<small>A read-only index.html, ready to upload to a host</small></button>
+      <button type="button" data-do="export">Export backup<small>Save all data as a JSON file</small></button>
+      <button type="button" data-do="import">Import backup<small>Replace the current data with a JSON file</small></button>
+      <button type="button" data-do="reset">Restore original data<small>Discard the changes made on this device</small></button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Overview">
+    <h1 id="headline"></h1>
+    <p class="sub" id="subline"></p>
+    <div class="controls">
+      <div class="segctl" id="metric" role="group" aria-label="Count by">
+        <button type="button" data-metric="restaurants" aria-pressed="false">Restaurants</button>
+        <button type="button" data-metric="stars" aria-pressed="true">Stars</button>
+      </div>
+      <div class="legend" id="legend" role="group" aria-label="Filter by stars"></div>
+    </div>
+    <div class="charts">
+      <div>
+        <h2 id="yearTitle"></h2>
+        <div class="chart" id="chart" role="group" aria-label="Restaurants visited each year"></div>
+        <p class="cap-note" id="yearNote"></p>
+      </div>
+      <div>
+        <h2>By country or region</h2>
+        <div class="chead" aria-hidden="true"><span></span><span></span><span>Restaurants</span><span>Stars</span></div>
+        <ul class="countries" id="countries"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar" id="toolbar">
+    <input class="field" id="q" type="search" placeholder="Search restaurants, places or notes" aria-label="Search restaurants, places or notes" autocomplete="off">
+    <div class="filters">
+      <select class="field" id="fCountry" aria-label="Country or region"></select>
+      <select class="field" id="fCity" aria-label="City or area"></select>
+      <select class="field" id="fYear" aria-label="Year visited"></select>
+      <select class="field" id="fSort" aria-label="Sort order">
+        <option value="place">Sort by place</option>
+        <option value="year">Sort by year</option>
+        <option value="stars">Sort by stars</option>
+        <option value="name">Sort by name</option>
+      </select>
+    </div>
+    <span class="summary" id="summary" aria-live="polite"></span>
+    <button class="linkbtn" id="clearBtn" type="button" hidden>Clear filters</button>
+    <div class="viewsw segctl" role="group" aria-label="Switch view">
+      <button type="button" data-view="list" aria-pressed="true">List</button>
+      <button type="button" data-view="map" aria-pressed="false">Map</button>
+    </div>
+  </div>
+
+  <section class="explore" aria-label="Restaurants">
+    <div class="listwrap" id="list"></div>
+    <div class="maprail" id="mapwrap">
+      <div class="maphead">
+        <span class="key"><i class="bub" aria-hidden="true">n</i><span><span class="vh">A circle with a number: that many </span>restaurants close together. Select to zoom in.</span></span>
+        <span class="key"><i class="dot swatch s3"></i>One restaurant, darker for more stars</span>
+      </div>
+      <div class="mapbox">
+        <div id="map"></div>
+        <div class="mapmsg" id="mapmsg"><span>Loading map…</span></div>
+        <div class="pickbar" id="pickbar" hidden><span id="pickText"></span><button class="linkbtn" id="pickCancel" type="button">Cancel</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot"></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="form" novalidate>
+    <h2 id="dlgTitle">Add restaurant</h2>
+    <label>Restaurant name<input name="name" autocomplete="off"></label>
+    <fieldset>
+      <legend>Stars</legend>
+      <div class="starpick">
+        <label><input type="radio" name="stars" value="1"><span>★ 1 star</span></label>
+        <label><input type="radio" name="stars" value="2"><span>★★ 2 stars</span></label>
+        <label><input type="radio" name="stars" value="3"><span>★★★ 3 stars</span></label>
+      </div>
+    </fieldset>
+    <div class="two">
+      <label>City or area<input name="city" list="cityList" autocomplete="off"></label>
+      <label>Country or region<input name="country" list="countryList" autocomplete="off"></label>
+    </div>
+    <label>Year visited<input name="year" type="number" inputmode="numeric" min="1900" max="2100"></label>
+    <fieldset>
+      <legend>Map location</legend>
+      <div class="two">
+        <label>Latitude<input name="lat" inputmode="decimal" autocomplete="off"></label>
+        <label>Longitude<input name="lng" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div class="locacts">
+        <button class="btn" type="button" id="geoBtn">Find location by name</button>
+        <button class="btn" type="button" id="pickBtn">Pick on the map</button>
+      </div>
+      <p class="hint" id="locMsg" aria-live="polite"></p>
+    </fieldset>
+    <label>Notes<textarea name="notes" rows="3"></textarea></label>
+    <p class="err" id="formErr" role="alert"></p>
+    <div class="dlgacts">
+      <button class="btn" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+  <datalist id="cityList"></datalist>
+  <datalist id="countryList"></datalist>
+</dialog>
+
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<script id="seed" type="application/json">{"version":1,"exportedAt":"2026-12-07T11:15:57.674Z","readonly":false,"restaurants":[{"id":"r1","name":"iDen & QuanJuDe Beijing Duck House","stars":1,"city":"Vancouver","country":"Canada","year":2022,"lat":49.2602,"lng":-123.11469,"notes":""},{"id":"r2","name":"Masayoshi","stars":1,"city":"Vancouver","country":"Canada","year":2021,"lat":49.24581,"lng":-123.09001,"notes":""},{"id":"r3","name":"Published on Main","stars":1,"city":"Vancouver","country":"Canada","year":2022,"lat":49.25285,"lng":-123.10117,"notes":""},{"id":"r4","name":"Sumibiyaki Arashi","stars":1,"city":"Vancouver","country":"Canada","year":2026,"lat":49.26297,"lng":-123.09746,"notes":""},{"id":"r5","name":"唐阁","stars":2,"city":"上海","country":"China","year":2024,"lat":31.22373,"lng":121.46989,"notes":""},{"id":"r6","name":"遇外滩","stars":1,"city":"上海","country":"China","year":2026,"lat":31.22827,"lng":121.49386,"notes":""},{"id":"r7","name":"新荣记(新源南路)","stars":3,"city":"北京","country":"China","year":2024,"lat":39.94638,"lng":116.45067,"notes":""},{"id":"r8","name":"美‧大董","stars":1,"city":"北京","country":"China","year":2024,"lat":39.93088,"lng":116.42454,"notes":""},{"id":"r9","name":"金沙厅","stars":1,"city":"杭州","country":"China","year":2025,"lat":30.25376,"lng":120.12407,"notes":""},{"id":"r10","name":"Epicure","stars":3,"city":"Paris","country":"France","year":2023,"lat":48.87172,"lng":2.3148,"notes":""},{"id":"r11","name":"L'Ambroisie","stars":3,"city":"Paris","country":"France","year":2025,"lat":48.85541,"lng":2.3643,"notes":""},{"id":"r12","name":"Le Cinq","stars":3,"city":"Paris","country":"France","year":2023,"lat":48.86867,"lng":2.30078,"notes":""},{"id":"r13","name":"Enrico Bartolini al Mudec","stars":3,"city":"Milan","country":"Italy","year":2025,"lat":45.45169,"lng":9.16146,"notes":""},{"id":"r14","name":"Sushiroku","stars":1,"city":"Osaka","country":"Japan","year":2021,"lat":34.69726,"lng":135.50287,"notes":""},{"id":"r15","name":"Tenjimbashi Aoki","stars":2,"city":"Osaka","country":"Japan","year":2024,"lat":34.71424,"lng":135.51111,"notes":""},{"id":"r16","name":"Ensui","stars":2,"city":"Tokyo","country":"Japan","year":2022,"lat":35.64425,"lng":139.70222,"notes":""},{"id":"r17","name":"Ginza Shinohara","stars":2,"city":"Tokyo","country":"Japan","year":2025,"lat":35.67301,"lng":139.76778,"notes":""},{"id":"r18","name":"Joël Robuchon","stars":3,"city":"Tokyo","country":"Japan","year":2025,"lat":35.64187,"lng":139.71458,"notes":""},{"id":"r19","name":"L'Effervescence","stars":3,"city":"Tokyo","country":"Japan","year":2023,"lat":35.65992,"lng":139.71959,"notes":""},{"id":"r20","name":"Myojaku","stars":3,"city":"Tokyo","country":"Japan","year":2026,"lat":35.6597,"lng":139.72729,"notes":""},{"id":"r21","name":"RyuGin","stars":3,"city":"Tokyo","country":"Japan","year":2025,"lat":35.67347,"lng":139.75925,"notes":""},{"id":"r22","name":"Sobahouse Konjiki Hototogisu","stars":1,"city":"Tokyo","country":"Japan","year":2022,"lat":35.68881,"lng":139.70829,"notes":""},{"id":"r23","name":"Yakitori Omino","stars":1,"city":"Tokyo","country":"Japan","year":2022,"lat":35.70993,"lng":139.8159,"notes":""},{"id":"r24","name":"DiverXO","stars":3,"city":"Madrid","country":"Spain","year":2025,"lat":40.45839,"lng":-3.68597,"notes":""},{"id":"r25","name":"態芮","stars":3,"city":"台北","country":"Taiwan","year":2025,"lat":25.08278,"lng":121.55925,"notes":""},{"id":"r26","name":"Brat","stars":1,"city":"London","country":"United Kingdom","year":2022,"lat":51.52427,"lng":-0.07669,"notes":""},{"id":"r27","name":"Hélène Darroze at The Connaught","stars":3,"city":"London","country":"United Kingdom","year":2022,"lat":51.51018,"lng":-0.15022,"notes":""},{"id":"r28","name":"Lyle’s","stars":1,"city":"London","country":"United Kingdom","year":2022,"lat":51.52378,"lng":-0.07639,"notes":""},{"id":"r29","name":"Restaurant Gordon Ramsay","stars":3,"city":"London","country":"United Kingdom","year":2022,"lat":51.48551,"lng":-0.16206,"notes":""},{"id":"r30","name":"Benu","stars":3,"city":"Bay Area","country":"United States","year":2026,"lat":37.78546,"lng":-122.39908,"notes":""},{"id":"r31","name":"Harbor House","stars":2,"city":"Bay Area","country":"United States","year":2025,"lat":39.13574,"lng":-123.71965,"notes":""},{"id":"r32","name":"Kiln","stars":2,"city":"Bay Area","country":"United States","year":2024,"lat":37.77601,"lng":-122.42038,"notes":""},{"id":"r33","name":"La Toque","stars":1,"city":"Bay Area","country":"United States","year":2019,"lat":38.30396,"lng":-122.28366,"notes":""},{"id":"r34","name":"Madera","stars":1,"city":"Bay Area","country":"United States","year":2019,"lat":37.41941,"lng":-122.21206,"notes":""},{"id":"r35","name":"Quince","stars":3,"city":"Bay Area","country":"United States","year":2024,"lat":37.79746,"lng":-122.4034,"notes":""},{"id":"r36","name":"San Ho Won","stars":1,"city":"Bay Area","country":"United States","year":2023,"lat":37.75958,"lng":-122.41021,"notes":""},{"id":"r37","name":"SingleThread","stars":3,"city":"Bay Area","country":"United States","year":2023,"lat":38.61234,"lng":-122.86969,"notes":""},{"id":"r38","name":"Sushi Shin","stars":1,"city":"Bay Area","country":"United States","year":2022,"lat":37.48658,"lng":-122.23203,"notes":""},{"id":"r39","name":"The French Laundry","stars":3,"city":"Bay Area","country":"United States","year":2024,"lat":38.40426,"lng":-122.36471,"notes":""},{"id":"r40","name":"Bruto","stars":1,"city":"Denver","country":"United States","year":2024,"lat":39.75276,"lng":-104.99695,"notes":""},{"id":"r41","name":"Frasca Food and Wine","stars":1,"city":"Denver","country":"United States","year":2024,"lat":40.0193,"lng":-105.27245,"notes":""},{"id":"r42","name":"Picasso","stars":2,"city":"Las Vegas","country":"United States","year":2018,"lat":36.1127,"lng":-115.1765,"notes":""},{"id":"r43","name":"Wing Lei","stars":1,"city":"Las Vegas","country":"United States","year":2018,"lat":36.12541,"lng":-115.16569,"notes":""},{"id":"r44","name":"CUT","stars":1,"city":"Los Angeles","country":"United States","year":2017,"lat":34.0664,"lng":-118.40082,"notes":""},{"id":"r45","name":"Hayato","stars":2,"city":"Los Angeles","country":"United States","year":2025,"lat":34.03377,"lng":-118.24192,"notes":""},{"id":"r46","name":"Somni","stars":3,"city":"Los Angeles","country":"United States","year":2025,"lat":34.08236,"lng":-118.38851,"notes":""},{"id":"r47","name":"Cote Miami","stars":1,"city":"Miami","country":"United States","year":2026,"lat":25.81291,"lng":-80.19158,"notes":""},{"id":"r48","name":"Hiden","stars":1,"city":"Miami","country":"United States","year":2026,"lat":25.80082,"lng":-80.20139,"notes":""},{"id":"r49","name":"Aureole","stars":1,"city":"New York","country":"United States","year":2016,"lat":40.75555,"lng":-73.98532,"notes":""},{"id":"r50","name":"Café China","stars":1,"city":"New York","country":"United States","year":2016,"lat":40.75011,"lng":-73.98208,"notes":""},{"id":"r51","name":"Cote","stars":1,"city":"New York","country":"United States","year":2019,"lat":40.74104,"lng":-73.99143,"notes":""},{"id":"r52","name":"Jungsik","stars":3,"city":"New York","country":"United States","year":2024,"lat":40.71879,"lng":-74.00909,"notes":""},{"id":"r53","name":"Le Bernardin","stars":3,"city":"New York","country":"United States","year":2024,"lat":40.76139,"lng":-73.98169,"notes":""},{"id":"r54","name":"Marea","stars":2,"city":"New York","country":"United States","year":2018,"lat":40.7675,"lng":-73.98111,"notes":""},{"id":"r55","name":"Odo","stars":2,"city":"New York","country":"United States","year":2024,"lat":40.74033,"lng":-73.99219,"notes":""},{"id":"r56","name":"Oiji Mi","stars":1,"city":"New York","country":"United States","year":2024,"lat":40.73967,"lng":-73.99249,"notes":""},{"id":"r57","name":"Torrisi","stars":1,"city":"New York","country":"United States","year":2024,"lat":40.72422,"lng":-73.9954,"notes":""},{"id":"r58","name":"Yakitori Torishin","stars":1,"city":"New York","country":"United States","year":2016,"lat":40.76506,"lng":-73.98714,"notes":""},{"id":"r59","name":"Yoshino","stars":1,"city":"New York","country":"United States","year":2024,"lat":40.7262,"lng":-73.99211,"notes":""},{"id":"r60","name":"Addison","stars":3,"city":"San Diego","country":"United States","year":2023,"lat":32.93862,"lng":-117.19741,"notes":""},{"id":"r61","name":"Sushi Tadokoro","stars":1,"city":"San Diego","country":"United States","year":2018,"lat":32.7484,"lng":-117.19136,"notes":""},{"id":"r62","name":"Blue Duck Tavern","stars":1,"city":"Washington DC","country":"United States","year":2018,"lat":38.90553,"lng":-77.05116,"notes":""},{"id":"r63","name":"Kinship","stars":1,"city":"Washington DC","country":"United States","year":2018,"lat":38.9034,"lng":-77.02161,"notes":""}]}</script>
+<script id="app">
+(() => {
+'use strict';
+// Snapshot of the pristine page, taken before anything is rendered. "Export site for publishing" re-uses it.
+const TEMPLATE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const STAR_NAME = { 3: '3 stars', 2: '2 stars', 1: '1 star' };
+const pl = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
+const nRest = n => pl(n, 'restaurant');
+const nStars = n => pl(n, 'star');
+const starGlyphs = n => '★'.repeat(n);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const SEED = JSON.parse($('#seed').textContent);
+const canEdit = !SEED.readonly || new URLSearchParams(location.search).has('edit');
+document.body.classList.toggle('readonly', !canEdit);
+
+/* ---------- data ---------- */
+const KEY = 'michelin-log-v1';
+let savedAt = SEED.exportedAt;
+const store = {
+  load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (d && Array.isArray(d.restaurants) && d.savedAt > SEED.exportedAt) { savedAt = d.savedAt; return d.restaurants; }
+    } catch (e) {}
+    return null;
+  },
+  save(list) {
+    savedAt = new Date().toISOString();
+    try { localStorage.setItem(KEY, JSON.stringify({ savedAt, restaurants: list })); return true; } catch (e) { return false; }
+  },
+  clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+};
+const num = v => { const n = typeof v === 'number' ? v : parseFloat(v); return Number.isFinite(n) ? n : null; };
+function normalize(r, i) {
+  return {
+    id: String(r.id || ('r' + Date.now().toString(36) + i)),
+    name: String(r.name || '').trim(),
+    stars: Math.min(3, Math.max(1, Math.round(num(r.stars) || 1))),
+    city: String(r.city || '').trim(),
+    country: String(r.country || '').trim(),
+    year: num(r.year) ? Math.round(num(r.year)) : null,
+    lat: num(r.lat), lng: num(r.lng),
+    notes: String(r.notes || '')
+  };
+}
+const seedCopy = () => SEED.restaurants.map(normalize);
+let data = (canEdit && store.load() || SEED.restaurants).map(normalize);
+const hasLoc = r => r.lat !== null && r.lng !== null;
+const byId = id => data.find(r => r.id === id);
+
+/* ---------- state ---------- */
+const f = { q: '', stars: new Set(), country: '', city: '', year: '' };
+let sort = 'place';
+let metric = 'stars';
+let selected = null;
+const isFiltered = () => !!(f.q || f.stars.size || f.country || f.city || f.year);
+function matches(r) {
+  if (f.stars.size && !f.stars.has(r.stars)) return false;
+  if (f.country && r.country !== f.country) return false;
+  if (f.city && r.city !== f.city) return false;
+  if (f.year && String(r.year) !== f.year) return false;
+  if (f.q) {
+    const hay = (r.name + ' ' + r.city + ' ' + r.country + ' ' + r.notes).toLowerCase();
+    if (!hay.includes(f.q.toLowerCase())) return false;
+  }
+  return true;
+}
+const sumStars = list => list.reduce((s, r) => s + r.stars, 0);
+const countBy = (list, key) => { const m = new Map(); list.forEach(r => m.set(r[key], (m.get(r[key]) || 0) + 1)); return m; };
+
+/* ---------- overview ---------- */
+function renderHero() {
+  const byStars = metric === 'stars';
+  const years = data.map(r => r.year).filter(Boolean);
+  const countries = new Set(data.map(r => r.country).filter(Boolean));
+  $('#headline').innerHTML = data.length ? `<span>${nRest(data.length)},</span> <span>${nStars(sumStars(data))}.</span>` : 'Nothing recorded yet.';
+  const span = years.length ? (Math.min(...years) === Math.max(...years) ? `${years[0]}` : `${Math.min(...years)} to ${Math.max(...years)}`) : '';
+  $('#subline').textContent = data.length ? `${pl(countries.size, 'country or region', 'countries and regions')}${span ? ', ' + span : ''}.` : (canEdit ? 'Select "Add restaurant" in the top right to record your first one.' : '');
+  $$('#metric button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.metric === metric)));
+
+  // year chart: one column per year, one block per restaurant
+  $('#yearTitle').textContent = byStars ? 'Stars by year' : 'Restaurants by year';
+  $('#yearNote').textContent = (byStars
+    ? 'Each block is one restaurant; taller, darker blocks have more stars.'
+    : 'Each block is one restaurant; darker blocks have more stars.') + ' Select a block to find the restaurant, or a year to filter.';
+  const chart = $('#chart');
+  chart.classList.toggle('by-rest', !byStars);
+  if (!years.length) { chart.innerHTML = ''; }
+  else {
+    let html = '';
+    for (let y = Math.min(...years); y <= Math.max(...years); y++) {
+      const rows = data.filter(r => r.year === y).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+      const total = sumStars(rows);
+      const on = f.year === String(y);
+      html += `<div class="col${on ? ' is-on' : ''}"><span class="cap">${(byStars ? total : rows.length) || ''}</span><div class="stack">` +
+        rows.map(r => `<button type="button" class="seg s${r.stars}${matches(r) ? '' : ' is-dim'}${r.id === selected ? ' is-sel' : ''}" style="--n:${byStars ? r.stars : 1}" data-id="${esc(r.id)}" aria-label="${esc(r.name)}, ${STAR_NAME[r.stars]}, ${esc(r.city)}, ${y}"></button>`).join('') +
+        `</div><button type="button" class="yr" data-year="${y}" aria-pressed="${on}" title="${nRest(rows.length)}, ${nStars(total)}" aria-label="${y}: ${nRest(rows.length)}, ${nStars(total)}"><span class="y4">${y}</span><span class="y2">’${String(y).slice(2)}</span></button></div>`;
+    }
+    chart.innerHTML = html;
+  }
+
+  // legend doubles as the star filter
+  $('#legend').innerHTML = [3, 2, 1].map(s => {
+    const n = data.filter(r => r.stars === s).length;
+    return `<button type="button" class="chip" data-stars="${s}" aria-pressed="${f.stars.has(s)}" title="${nRest(n)}, ${nStars(n * s)}"><span class="swatch s${s}"></span>${STAR_NAME[s]}<span class="n">${byStars ? n * s : n}</span></button>`;
+  }).join('');
+
+  // countries: bar follows the chosen measure, both numbers always shown
+  const m = new Map();
+  data.forEach(r => {
+    const k = r.country || '';
+    const o = m.get(k) || { n: 0, stars: 0, by: { 1: 0, 2: 0, 3: 0 } };
+    o.n++; o.stars += r.stars; o.by[r.stars]++; m.set(k, o);
+  });
+  const val = o => byStars ? o.stars : o.n;
+  const rows = [...m].sort((a, b) => val(b[1]) - val(a[1]) || b[1].stars - a[1].stars || a[0].localeCompare(b[0]));
+  const max = rows.length ? val(rows[0][1]) : 1;
+  $('#countries').innerHTML = rows.map(([k, o]) =>
+    `<li><button type="button" class="crow${f.country === k && k ? ' is-on' : ''}${f.country && f.country !== k ? ' is-dim' : ''}" data-country="${esc(k)}" aria-pressed="${f.country === k && !!k}" aria-label="${esc(k || 'Not set')}: ${nRest(o.n)}, ${nStars(o.stars)}">` +
+    `<span class="cname">${esc(k || 'Not set')}</span>` +
+    `<span><span class="cbar" style="width:${(val(o) / max * 100).toFixed(1)}%">${[3, 2, 1].filter(s => o.by[s]).map(s => `<i class="s${s}" style="flex:${o.by[s] * (byStars ? s : 1)} 0 0"></i>`).join('')}</span></span>` +
+    `<span class="cnum${byStars ? '' : ' is-main'}">${o.n}</span><span class="cnum${byStars ? ' is-main' : ''}">${o.stars}</span></button></li>`).join('');
+}
+
+/* ---------- toolbar ---------- */
+function renderToolbar() {
+  const opt = (v, label, cur) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`;
+  const cc = countBy(data.filter(r => r.country), 'country');
+  $('#fCountry').innerHTML = opt('', 'All countries', f.country) + [...cc].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => opt(k, k, f.country)).join('');
+  const pool = data.filter(r => r.city && (!f.country || r.country === f.country));
+  const ct = countBy(pool, 'city');
+  if (f.city && !ct.has(f.city)) f.city = '';
+  $('#fCity').innerHTML = opt('', 'All places', f.city) + [...ct].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k]) => opt(k, k, f.city)).join('');
+  const ys = [...new Set(data.map(r => r.year).filter(Boolean))].sort((a, b) => b - a);
+  $('#fYear').innerHTML = opt('', 'All years', f.year) + ys.map(y => opt(y, y, f.year)).join('');
+  $('#fSort').value = sort;
+  $('#q').value = f.q;
+  $('#fCountry').classList.toggle('is-set', !!f.country);
+  $('#fCity').classList.toggle('is-set', !!f.city);
+  $('#fYear').classList.toggle('is-set', !!f.year);
+  $('#clearBtn').hidden = !isFiltered();
+}
+
+/* ---------- list ---------- */
+function renderList() {
+  const rows = data.filter(matches);
+  $('#summary').textContent = isFiltered()
+    ? `${rows.length} of ${nRest(data.length)}, ${nStars(sumStars(rows))}`
+    : `${nRest(rows.length)}, ${nStars(sumStars(rows))}`;
+  const el = $('#list');
+  if (!rows.length) {
+    el.innerHTML = data.length
+      ? `<p class="empty">No restaurants match these filters. <button class="linkbtn" type="button" data-act="clear">Clear filters</button></p>`
+      : `<p class="empty">Nothing recorded yet.${canEdit ? ' Select "Add restaurant" in the top right to start.' : ''}</p>`;
+    return;
+  }
+  const cmpName = (a, b) => a.name.localeCompare(b.name);
+  let keyOf, labelOf;
+  if (sort === 'place') {
+    const cN = countBy(data, 'country'), tN = new Map();
+    data.forEach(r => { const k = r.city + '|' + r.country; tN.set(k, (tN.get(k) || 0) + 1); });
+    const tk = r => r.city + '|' + r.country;
+    rows.sort((a, b) => (cN.get(b.country) - cN.get(a.country)) || a.country.localeCompare(b.country) || (tN.get(tk(b)) - tN.get(tk(a))) || a.city.localeCompare(b.city) || b.stars - a.stars || cmpName(a, b));
+    keyOf = tk;
+    labelOf = r => `<b>${esc(r.city || 'Place not set')}</b>${esc(r.country)}`;
+  } else if (sort === 'year') {
+    rows.sort((a, b) => (b.year || 0) - (a.year || 0) || b.stars - a.stars || cmpName(a, b));
+    keyOf = r => String(r.year);
+    labelOf = r => `<b>${r.year || 'Year not set'}</b>`;
+  } else if (sort === 'stars') {
+    rows.sort((a, b) => b.stars - a.stars || cmpName(a, b));
+    keyOf = r => String(r.stars);
+    labelOf = r => `<b>${STAR_NAME[r.stars]}</b>`;
+  } else {
+    rows.sort(cmpName);
+    keyOf = () => '';
+    labelOf = null;
+  }
+  const groups = [];
+  rows.forEach(r => { const k = keyOf(r); const g = groups[groups.length - 1]; if (g && g.k === k) g.rows.push(r); else groups.push({ k, rows: [r] }); });
+  el.innerHTML = groups.map(g =>
+    `<section class="grp">` +
+    (labelOf ? `<h3 class="group">${labelOf(g.rows[0])}<span class="gn">${nRest(g.rows.length)}, ${nStars(sumStars(g.rows))}</span></h3>` : '') +
+    `<ul class="rows" data-sort="${sort}">` + g.rows.map(rowHtml).join('') + `</ul></section>`).join('');
+}
+function rowHtml(r) {
+  const sel = r.id === selected;
+  const acts = sel ? `<div class="row-acts">` +
+    (hasLoc(r) ? `<button class="btn only-small" type="button" data-act="locate" data-id="${esc(r.id)}">Map</button>` : '') +
+    `<button class="btn edit-only" type="button" data-act="edit" data-id="${esc(r.id)}">Edit</button>` +
+    `<button class="btn danger edit-only" type="button" data-act="delete" data-id="${esc(r.id)}">Delete</button></div>` : '';
+  return `<li class="${sel ? 'is-sel' : ''}" data-row="${esc(r.id)}"><button type="button" class="row" data-id="${esc(r.id)}" aria-pressed="${sel}">` +
+    `<span class="st" role="img" aria-label="${STAR_NAME[r.stars]}">${starGlyphs(r.stars)}</span>` +
+    `<span class="nm">${esc(r.name)}${r.notes ? `<span class="nt">${esc(r.notes)}</span>` : ''}</span>` +
+    `<span class="ct">${esc(r.city)}</span><span class="yy">${r.year || ''}</span></button>${acts}</li>`;
+}
+
+/* ---------- map ---------- */
+// Leaflet: a colored dot per restaurant, and a white circle with a count where several sit close together.
+const CDN = 'https://cdn.jsdelivr.net/npm/';
+let map = null, layer = null, tiles = null, baseCtl = null, pendingFit = true, picking = null;
+let baseName = 'Simple';
+try { baseName = localStorage.getItem('michelin-basemap') === 'Streets' ? 'Streets' : 'Simple'; } catch (e) {}
+const darkMq = matchMedia('(prefers-color-scheme: dark)');
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const addScript = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+const addCss = href => new Promise(res => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = res; document.head.appendChild(l); });
+function loadMap() {
+  $('#mapmsg').hidden = false;
+  $('#mapmsg').innerHTML = '<span>Loading map…</span>';
+  const ready = window.L ? Promise.resolve() : Promise.all([addCss(CDN + 'leaflet@1.9.4/dist/leaflet.css'), addScript(CDN + 'leaflet@1.9.4/dist/leaflet.js')]);
+  ready.then(initMap).catch(e => {
+    if (e instanceof Error) console.error(e);
+    $('#mapmsg').innerHTML = '<span>The map didn\'t load. It needs an internet connection; the list and the charts still work.</span><button class="btn" type="button" id="mapRetry">Reload map</button>';
+  });
+}
+// Outside the tiles (beyond the poles at world zoom) show the gray basemap's own ocean color, so the map reads as one surface.
+function paintMapBackground() { $('#map').style.background = baseName === 'Simple' ? (darkMq.matches ? '#232227' : '#D0CFD4') : ''; }
+function setTiles() {
+  if (!map) return;
+  const L = window.L;
+  if (tiles) map.removeLayer(tiles);
+  if (baseCtl) baseCtl.remove();
+  // Keyless Esri basemaps: gray canvas (base + labels, native tiles up to zoom 16) and a street map.
+  const tone = darkMq.matches ? 'Dark' : 'Light';
+  const esri = part => `https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${tone}_Gray_${part}/MapServer/tile/{z}/{y}/{x}`;
+  const bases = {
+    Simple: L.layerGroup([
+      L.tileLayer(esri('Base'), { maxNativeZoom: 16, maxZoom: 18, attribution: 'Tiles &copy; <a href="https://www.esri.com">Esri</a>, HERE, Garmin, &copy; OpenStreetMap contributors' }),
+      L.tileLayer(esri('Reference'), { maxNativeZoom: 16, maxZoom: 18 })
+    ]),
+    Streets: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxNativeZoom: 17, maxZoom: 18, attribution: 'Tiles &copy; <a href="https://www.esri.com">Esri</a>, HERE, Garmin, &copy; OpenStreetMap contributors' })
+  };
+  tiles = bases[baseName].addTo(map);
+  paintMapBackground();
+  baseCtl = L.control.layers(bases, null, { position: 'topright' }).addTo(map);
+}
+function initMap() {
+  const L = window.L;
+  map = L.map('map', { worldCopyJump: true, minZoom: 0, maxZoom: 18 }).setView([25, 10], 1);
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+  setTiles();
+  layer = L.layerGroup().addTo(map);
+  map.on('zoomend', drawMap);
+  map.on('baselayerchange', e => { baseName = e.name; tiles = e.layer; paintMapBackground(); try { localStorage.setItem('michelin-basemap', baseName); } catch (err) {} });
+  map.on('click', e => {
+    if (!picking) return;
+    const done = picking; picking = null;
+    endPicking();
+    done(e.latlng);
+  });
+  if (darkMq.addEventListener) darkMq.addEventListener('change', () => { setTiles(); drawMap(); });
+  $('#mapmsg').hidden = true;
+  renderMap(true);
+}
+function popupHtml(r) {
+  const where = [r.city, r.country].filter(Boolean).join(', ');
+  return `<div class="pop"><b>${esc(r.name)}</b><span>${starGlyphs(r.stars)} ${STAR_NAME[r.stars]}</span><span>${esc(where)}${r.year ? (where ? ', ' : '') + r.year : ''}</span>${r.notes ? `<p>${esc(r.notes)}</p>` : ''}</div>`;
+}
+function placeLabel(rs) {
+  const cities = [...new Set(rs.map(r => r.city).filter(Boolean))];
+  if (cities.length === 1) return cities[0];
+  if (cities.length <= 3) return cities.slice(0, -1).join(', ') + ' and ' + cities[cities.length - 1];
+  const countries = [...new Set(rs.map(r => r.country).filter(Boolean))];
+  return countries.length === 1 ? countries[0] : `${cities.length} places`;
+}
+const visiblePts = () => data.filter(r => matches(r) && hasLoc(r));
+function drawMap() {
+  if (!map) return;
+  const L = window.L, z = map.getZoom();
+  layer.clearLayers();
+  const col = { 1: cssVar('--s1'), 2: cssVar('--s2'), 3: cssVar('--s3'), surface: cssVar('--surface'), accent: cssVar('--accent'), gilt: cssVar('--gilt'), ink: cssVar('--ink') };
+  // group restaurants that would sit within 34px of each other at this zoom
+  const groups = [];
+  visiblePts().sort((a, b) => a.lng - b.lng || a.lat - b.lat).forEach(r => {
+    const p = map.project([r.lat, r.lng], z);
+    const solo = r.id === selected;
+    const g = solo ? null : groups.find(g => !g.solo && Math.hypot(g.x - p.x, g.y - p.y) < 34);
+    if (g) { g.rs.push(r); const n = g.rs.length; g.x += (p.x - g.x) / n; g.y += (p.y - g.y) / n; }
+    else groups.push({ rs: [r], x: p.x, y: p.y, solo });
+  });
+  groups.filter(g => g.rs.length > 1).forEach(g => {
+    const n = g.rs.length;
+    const d = Math.round(Math.min(52, 24 + 5 * Math.sqrt(n)));
+    const icon = L.divIcon({ className: '', iconSize: [d, d], html: `<div style="box-sizing:border-box;width:${d}px;height:${d}px;border:1.5px solid ${col.accent};border-radius:50%;background:${col.surface};color:${col.ink};text-align:center;font:700 13px/${d - 3}px system-ui,sans-serif;box-shadow:0 1px 4px rgba(17,27,61,.28);cursor:pointer">${n}</div>` });
+    const m = L.marker(map.unproject([g.x, g.y], z), { icon, keyboard: false, bubblingMouseEvents: false });
+    m.bindTooltip(`<b>${esc(placeLabel(g.rs))}</b><br>${nRest(n)}, ${nStars(sumStars(g.rs))}`, { direction: 'top' });
+    m.on('click', () => zoomInto(g.rs));
+    layer.addLayer(m);
+  });
+  groups.filter(g => g.rs.length === 1).forEach(g => {
+    const r = g.rs[0];
+    const m = L.circleMarker([r.lat, r.lng], { radius: 5 + r.stars, color: col.surface, weight: 2, fillColor: col[r.stars], fillOpacity: 1, bubblingMouseEvents: false });
+    m.bindTooltip(`<b>${esc(r.name)}</b><br>${starGlyphs(r.stars)} ${esc(r.city)}`, { direction: 'top', offset: [0, -4] });
+    m.on('click', () => { if (!picking) select(r.id, 'map'); });
+    layer.addLayer(m);
+  });
+  const s = selected && byId(selected);
+  if (s && hasLoc(s) && matches(s)) layer.addLayer(L.circleMarker([s.lat, s.lng], { radius: 10 + s.stars, color: col.gilt, weight: 3, fill: false, interactive: false }));
+}
+function zoomInto(rs) {
+  const L = window.L, z = map.getZoom();
+  const b = L.latLngBounds(rs.map(r => [r.lat, r.lng]));
+  if (z >= 17) {
+    // cannot separate them any further: list them instead
+    const box = document.createElement('div'); box.className = 'pop';
+    rs.forEach(r => { const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = `${r.name}  ${starGlyphs(r.stars)}`; btn.onclick = () => select(r.id, 'map'); box.appendChild(btn); });
+    L.popup().setLatLng(b.getCenter()).setContent(box).openOn(map);
+    return;
+  }
+  let target = map.getBoundsZoom(b.pad(0.35));
+  if (!Number.isFinite(target)) target = 17;
+  target = Math.max(z + 1, Math.min(17, target));
+  if (reduceMotion) map.setView(b.getCenter(), target, { animate: false });
+  else map.flyTo(b.getCenter(), target, { duration: 0.7 });
+}
+function renderMap(fit) {
+  if (!map) { pendingFit = pendingFit || fit; return; }
+  drawMap();
+  if (fit) fitMap();
+}
+const isHidden = el => getComputedStyle(el).display === 'none';
+const isMapHidden = () => isHidden($('#mapwrap'));
+function fitMap() {
+  if (!map) return;
+  if (isMapHidden()) { pendingFit = true; return; }
+  pendingFit = false;
+  const pts = visiblePts().map(r => [r.lat, r.lng]);
+  map.invalidateSize();
+  if (pts.length === 1) map.setView(pts[0], 13, { animate: false });
+  else if (pts.length) {
+    // Whole zoom levels keep tiles crisp; a half step is used only when the world would not fit at zoom 1 (narrow panel).
+    const b = window.L.latLngBounds(pts);
+    map.options.zoomSnap = map.getBoundsZoom(b, false, window.L.point(72, 72)) < 1 ? 0.5 : 1;
+    map.fitBounds(b, { padding: [36, 36], maxZoom: 13, animate: false });
+    map.options.zoomSnap = 1;
+  }
+}
+function showOnMap(id, fly) {
+  const r = byId(id);
+  if (!map || !r || !hasLoc(r) || isMapHidden()) return;
+  map.invalidateSize();
+  const ll = [r.lat, r.lng];
+  window.L.popup({ offset: [0, -4], autoPan: !fly }).setLatLng(ll).setContent(popupHtml(r)).openOn(map);
+  if (!fly) return;
+  const z = Math.max(map.getZoom(), 12);
+  if (reduceMotion) map.setView(ll, z, { animate: false });
+  else map.flyTo(ll, z, { duration: 0.8 });
+}
+
+/* ---------- selection ---------- */
+const refocus = sel => { const el = $(sel); if (el) el.focus({ preventScroll: true }); };
+function select(id, from) {
+  selected = (from === 'list' && id === selected) ? null : id;
+  renderHero(); renderList(); drawMap();
+  if (from === 'list') refocus(`.row[data-id="${CSS.escape(id)}"]`);
+  if (from === 'chart') refocus(`.seg[data-id="${CSS.escape(id)}"]`);
+  if (!selected) { if (map) map.closePopup(); return; }
+  if (from !== 'list') {
+    const row = $(`[data-row="${CSS.escape(selected)}"]`);
+    if (row && !isHidden($('#list'))) row.scrollIntoView({ block: from === 'chart' ? 'center' : 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  showOnMap(selected, from !== 'map');
+}
+function setView(v) {
+  document.body.dataset.view = v;
+  $$('.viewsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  if (v === 'map' && map) {
+    map.invalidateSize();
+    if (pendingFit) fitMap();
+    if (selected) showOnMap(selected, true);
+  }
+}
+
+function renderAll(fit) { renderHero(); renderToolbar(); renderList(); renderMap(fit); renderFoot(); }
+function applyFilter() {
+  const cur = selected && byId(selected);
+  if (!cur || !matches(cur)) { selected = null; if (map) map.closePopup(); }
+  renderAll(true);
+}
+function clearFilters() { f.q = ''; f.stars.clear(); f.country = ''; f.city = ''; f.year = ''; applyFilter(); }
+function renderFoot() {
+  const d = new Date(savedAt);
+  const day = isNaN(d) ? '' : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  $('#foot').textContent = (day ? `Updated ${day}. ` : '') + 'Stars are as recorded at the time and may have changed since.';
+}
+
+/* ---------- tooltip & toast ---------- */
+const tip = $('#tip');
+function showTip(target) {
+  const r = byId(target.dataset.id); if (!r) return;
+  tip.innerHTML = `<b>${esc(r.name)}</b>${STAR_NAME[r.stars]}, ${esc(r.city)}${r.year ? ', ' + r.year : ''}`;
+  tip.hidden = false;
+  const b = target.getBoundingClientRect(), t = tip.getBoundingClientRect();
+  let x = b.left + b.width / 2 - t.width / 2, y = b.top - t.height - 8;
+  x = Math.max(8, Math.min(x, innerWidth - t.width - 8));
+  if (y < 8) y = b.bottom + 8;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const hideTip = () => { tip.hidden = true; };
+let toastTimer = 0;
+function toast(text, undo) {
+  const el = $('#toast');
+  el.innerHTML = `<span>${esc(text)}</span>` + (undo ? '<button class="linkbtn" type="button">Undo</button>' : '');
+  el.hidden = false;
+  if (undo) $('button', el).onclick = () => { el.hidden = true; undo(); };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, undo ? 8000 : 4000);
+}
+
+/* ---------- editing ---------- */
+function commit() {
+  const ok = store.save(data);
+  if (!ok) toast('This browser can\'t save changes. Use "Export backup" in the Data menu to keep a copy.');
+  return ok;
+}
+function replaceAll(next, message) {
+  const before = data, beforeSel = selected;
+  data = next; selected = null;
+  if (map) map.closePopup();
+  commit(); renderAll(true);
+  toast(message, () => { data = before; selected = beforeSel; commit(); renderAll(true); });
+}
+const dlg = $('#dlg'), formEl = $('#form');
+const form = new Proxy({}, { get: (_, k) => formEl.elements.namedItem(k) });
+let editingId = null;
+function openEdit(id) {
+  editingId = id || null;
+  const r = id ? byId(id) : { name: '', stars: 1, city: f.city, country: f.country, year: new Date().getFullYear(), lat: null, lng: null, notes: '' };
+  $('#dlgTitle').textContent = id ? 'Edit restaurant' : 'Add restaurant';
+  form.name.value = r.name; form.city.value = r.city; form.country.value = r.country;
+  form.year.value = r.year || ''; form.notes.value = r.notes;
+  form.lat.value = r.lat ?? ''; form.lng.value = r.lng ?? '';
+  form.stars.value = String(r.stars);
+  $('#formErr').textContent = ''; $('#locMsg').textContent = '';
+  $('#cityList').innerHTML = [...new Set(data.map(x => x.city).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join('');
+  $('#countryList').innerHTML = [...new Set(data.map(x => x.country).filter(Boolean))].sort().map(c => `<option value="${esc(c)}">`).join('');
+  dlg.showModal();
+  form.name.focus();
+}
+function saveForm() {
+  const name = form.name.value.trim();
+  const year = parseInt(form.year.value, 10);
+  const latS = form.lat.value.trim(), lngS = form.lng.value.trim();
+  const lat = latS === '' ? null : num(latS), lng = lngS === '' ? null : num(lngS);
+  const err = $('#formErr');
+  if (!name) { err.textContent = 'Enter the restaurant name.'; form.name.focus(); return; }
+  if (!(year >= 1900 && year <= 2100)) { err.textContent = 'Enter the year visited, for example 2026.'; form.year.focus(); return; }
+  if ((latS === '') !== (lngS === '') || (latS !== '' && (lat === null || lng === null || Math.abs(lat) > 90 || Math.abs(lng) > 180))) {
+    err.textContent = 'Enter latitude and longitude together: latitude from -90 to 90, longitude from -180 to 180. Or leave both empty.'; form.lat.focus(); return;
+  }
+  const old = editingId ? byId(editingId) : null;
+  const rec = normalize({
+    id: old ? old.id : 'r' + Date.now().toString(36),
+    name, stars: form.stars.value, city: form.city.value, country: form.country.value, year, lat, lng, notes: form.notes.value.trim()
+  }, 0);
+  if (old) data = data.map(r => r.id === old.id ? rec : r); else data = [...data, rec];
+  dlg.close();
+  const ok = commit();
+  if (!matches(rec)) { f.q = ''; f.stars.clear(); f.country = ''; f.city = ''; f.year = ''; }
+  selected = rec.id;
+  renderAll(false);
+  if (ok) toast(old ? `Saved "${rec.name}"` : `Added "${rec.name}"`);
+  const row = $(`[data-row="${CSS.escape(rec.id)}"]`);
+  if (row && !isHidden($('#list'))) row.scrollIntoView({ block: 'nearest' });
+  showOnMap(rec.id, true);
+}
+function removeOne(id) {
+  const r = byId(id); if (!r) return;
+  const before = data;
+  data = data.filter(x => x.id !== id); selected = null;
+  if (map) map.closePopup();
+  commit(); renderAll(false);
+  toast(`Deleted "${r.name}"`, () => { data = before; selected = id; commit(); renderAll(false); });
+}
+function geocode() {
+  const q = [form.name.value, form.city.value, form.country.value].map(s => s.trim()).filter(Boolean).join(', ');
+  const msg = $('#locMsg');
+  if (!form.name.value.trim()) { msg.textContent = 'Enter the restaurant name first, then find its location.'; return; }
+  msg.textContent = 'Searching…';
+  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent(q))
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(list => {
+      if (!list.length) { msg.textContent = 'Not found. Use "Pick on the map" or enter the coordinates by hand.'; return; }
+      form.lat.value = (+list[0].lat).toFixed(5); form.lng.value = (+list[0].lon).toFixed(5);
+      msg.textContent = 'Found: ' + list[0].display_name;
+    })
+    .catch(() => { msg.textContent = 'The search failed, possibly because there is no internet connection. Use "Pick on the map" or enter the coordinates by hand.'; });
+}
+function startPicking() {
+  if (!map) { $('#locMsg').textContent = 'The map hasn\'t loaded, so picking a location isn\'t available yet.'; return; }
+  dlg.close();
+  setView('map');
+  map.closePopup();
+  $('#pickText').textContent = `Click the map to set the location of ${form.name.value.trim() ? '"' + form.name.value.trim() + '"' : 'this restaurant'}`;
+  $('#pickbar').hidden = false; $('#mapwrap').classList.add('is-picking');
+  $('#mapwrap').scrollIntoView({ block: 'nearest' });
+  picking = ll => {
+    const w = ll.wrap ? ll.wrap() : ll;
+    form.lat.value = w.lat.toFixed(5); form.lng.value = w.lng.toFixed(5);
+    $('#locMsg').textContent = 'Location set from the map.';
+    dlg.showModal();
+  };
+}
+function endPicking() { $('#pickbar').hidden = true; $('#mapwrap').classList.remove('is-picking'); }
+
+/* ---------- import / export ---------- */
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const today = () => new Date().toISOString().slice(0, 10);
+function exportJson() {
+  download(`michelin-backup-${today()}.json`, JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), restaurants: data }, null, 2), 'application/json');
+  toast('Exported backup');
+}
+function exportSite() {
+  const seed = { version: 1, exportedAt: new Date().toISOString(), readonly: true, restaurants: data };
+  const json = JSON.stringify(seed).replace(/</g, '\\u003c');
+  const html = TEMPLATE.replace(/(<script id="seed" type="application\/json">)[\s\S]*?(<\/script>)/, (m, a, b) => a + json + b);
+  download('index.html', html, 'text/html');
+  toast('Exported site as index.html');
+}
+function importJson(file) {
+  file.text().then(text => {
+    const d = JSON.parse(text);
+    const list = Array.isArray(d) ? d : d && d.restaurants;
+    if (!Array.isArray(list)) throw new Error('shape');
+    const next = list.map(normalize).filter(r => r.name);
+    if (!next.length) throw new Error('empty');
+    const seen = new Set();
+    next.forEach((r, i) => { while (seen.has(r.id)) r.id = r.id + '-' + i; seen.add(r.id); });
+    replaceAll(next, `Imported ${nRest(next.length)}`);
+  }).catch(() => toast('Couldn\'t read this file. Choose a JSON file made with "Export backup".'));
+}
+
+/* ---------- events ---------- */
+$('#metric').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  metric = b.dataset.metric; renderHero(); refocus(`#metric [data-metric="${metric}"]`);
+});
+$('#chart').addEventListener('click', e => {
+  const seg = e.target.closest('.seg'), yr = e.target.closest('.yr');
+  if (seg) { hideTip(); select(seg.dataset.id, 'chart'); }
+  else if (yr) { const y = yr.dataset.year; f.year = f.year === y ? '' : y; applyFilter(); refocus(`.yr[data-year="${y}"]`); }
+});
+$('#chart').addEventListener('pointerover', e => { const s = e.target.closest('.seg'); if (s) showTip(s); });
+$('#chart').addEventListener('pointerout', e => { if (e.target.closest('.seg')) hideTip(); });
+$('#chart').addEventListener('focusin', e => { const s = e.target.closest('.seg'); if (s) showTip(s); });
+$('#chart').addEventListener('focusout', hideTip);
+addEventListener('scroll', hideTip, { passive: true });
+$('#legend').addEventListener('click', e => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  const s = +c.dataset.stars; f.stars.has(s) ? f.stars.delete(s) : f.stars.add(s); applyFilter(); refocus(`.chip[data-stars="${s}"]`);
+});
+$('#countries').addEventListener('click', e => {
+  const c = e.target.closest('.crow'); if (!c || !c.dataset.country) return;
+  const k = c.dataset.country; f.country = f.country === k ? '' : k; f.city = ''; applyFilter(); refocus(`.crow[data-country="${CSS.escape(k)}"]`);
+});
+let qTimer = 0;
+$('#q').addEventListener('input', e => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => {
+    f.q = e.target.value.trim();
+    const cur = selected && byId(selected);
+    if (!cur || !matches(cur)) { selected = null; if (map) map.closePopup(); }
+    renderHero(); renderList(); renderMap(true); $('#clearBtn').hidden = !isFiltered();
+  }, 120);
+});
+$('#fCountry').addEventListener('change', e => { f.country = e.target.value; f.city = ''; applyFilter(); });
+$('#fCity').addEventListener('change', e => { f.city = e.target.value; applyFilter(); });
+$('#fYear').addEventListener('change', e => { f.year = e.target.value; applyFilter(); });
+$('#fSort').addEventListener('change', e => { sort = e.target.value; renderList(); });
+$('#clearBtn').addEventListener('click', clearFilters);
+$('.viewsw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view); });
+$('#list').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]');
+  if (act) {
+    const id = act.dataset.id;
+    if (act.dataset.act === 'clear') clearFilters();
+    else if (act.dataset.act === 'edit') openEdit(id);
+    else if (act.dataset.act === 'delete') removeOne(id);
+    else if (act.dataset.act === 'locate') { setView('map'); $('#mapwrap').scrollIntoView({ block: 'nearest' }); }
+    return;
+  }
+  const row = e.target.closest('.row');
+  if (row) select(row.dataset.id, 'list');
+});
+$('#mapwrap').addEventListener('click', e => { if (e.target.id === 'mapRetry') loadMap(); });
+$('#pickCancel').addEventListener('click', () => { picking = null; endPicking(); dlg.showModal(); });
+
+$('#addBtn').addEventListener('click', () => openEdit(null));
+formEl.addEventListener('input', () => { $('#formErr').textContent = ''; });
+formEl.addEventListener('submit', e => { e.preventDefault(); saveForm(); });
+$('#cancelBtn').addEventListener('click', () => dlg.close());
+$('#geoBtn').addEventListener('click', geocode);
+$('#pickBtn').addEventListener('click', startPicking);
+
+const menu = $('#dataMenu'), dataBtn = $('#dataBtn');
+const closeMenu = () => { menu.hidden = true; dataBtn.setAttribute('aria-expanded', 'false'); };
+dataBtn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = !menu.hidden; dataBtn.setAttribute('aria-expanded', String(!menu.hidden)); });
+document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { closeMenu(); dataBtn.focus(); } });
+menu.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  closeMenu();
+  const act = b.dataset.do;
+  if (act === 'export') exportJson();
+  else if (act === 'publish') exportSite();
+  else if (act === 'import') $('#importFile').click();
+  else if (act === 'reset') { const next = seedCopy(); store.clear(); replaceAll(next, 'Restored original data'); }
+});
+$('#importFile').addEventListener('change', e => { const file = e.target.files[0]; e.target.value = ''; if (file) importJson(file); });
+
+const syncToolbarHeight = () => document.documentElement.style.setProperty('--tb-h', $('#toolbar').offsetHeight + 'px');
+addEventListener('resize', () => { syncToolbarHeight(); if (map) map.invalidateSize(); });
+
+/* ---------- go ---------- */
+renderAll(true);
+syncToolbarHeight();
+loadMap();
+})();
+</script>
+</body>
+</html>

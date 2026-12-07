@@ -1,1 +1,42 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kefan Chen</title>
+<meta name="description" content="Kefan Chen's personal site.">
+<style>
+:root{
+  --surface:#FFFFFF; --bg:#F1F4F9; --ink:#111B3D; --ink-2:#56617D; --line:#DAE0EB; --accent:#1E3FAE;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Avenir Next","Avenir","Segoe UI",system-ui,sans-serif;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--surface:#141D38; --bg:#1C2647; --ink:#E9EDF7; --ink-2:#9AA6C4; --line:#2C3862; --accent:#9DB2FF}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font:17px/1.55 var(--sans)}
+main{max-width:680px;margin:0 auto;padding:clamp(56px,14vh,160px) clamp(20px,5vw,40px) 64px}
+h1{font:400 clamp(40px,7vw,64px)/1.08 var(--serif);letter-spacing:-.01em;margin:0}
+.pages{list-style:none;margin:clamp(36px,6vh,64px) 0 0;padding:0;border-top:1px solid var(--line)}
+.pages a{display:block;padding:20px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.pages .t{display:block;font:400 24px/1.25 var(--serif)}
+.pages .d{display:block;color:var(--ink-2);font-size:15px;margin-top:4px}
+.pages a:hover .t{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{margin-top:40px;font-size:15px}
+footer a{color:var(--ink-2);text-underline-offset:3px}
+footer a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Kefan Chen</h1>
+  <ul class="pages">
+    <li><a href="michelin/"><span class="t">My Michelin Stars</span><span class="d">The Michelin-starred restaurants I have visited, by year, place and stars.</span></a></li>
+  </ul>
+  <footer><a href="https://github.com/KefanChen0719">GitHub</a></footer>
+</main>
+</body>
+</html>
