@@ -72,6 +72,7 @@
     {"id":"r60","name":"Addison","stars":3,"cuisine":"Californian","chef":"William Bradley","city":"San Diego","country":"United States","year":2023,"fav":true,"lat":32.93862,"lng":-117.19741,"notes":""},
     {"id":"r61","name":"Sushi Tadokoro","stars":1,"cuisine":"Sushi","chef":"Takeaki Tadokoro","city":"San Diego","country":"United States","year":2018,"fav":false,"lat":32.7484,"lng":-117.19136,"notes":""},
     {"id":"r62","name":"Blue Duck Tavern","stars":1,"cuisine":"Contemporary","chef":"Andrew Cleverdon","city":"Washington DC","country":"United States","year":2018,"fav":false,"lat":38.90553,"lng":-77.05116,"notes":""},
-    {"id":"r63","name":"Kinship","stars":1,"cuisine":"Contemporary","chef":"Eric Ziebold","city":"Washington DC","country":"United States","year":2018,"fav":false,"lat":38.9034,"lng":-77.02161,"notes":""}
+    {"id":"r63","name":"Kinship","stars":1,"cuisine":"Contemporary","chef":"Eric Ziebold","city":"Washington DC","country":"United States","year":2018,"fav":false,"lat":38.9034,"lng":-77.02161,"notes":""},
+    {"id":"r64","name":"Sushi Masuda","stars":1,"cuisine":"Sushi","chef":"Yoji Masuda","city":"Vancouver","country":"Canada","year":2026,"fav":false,"lat":49.28742,"lng":-123.11904,"notes":""}
   ]
 }

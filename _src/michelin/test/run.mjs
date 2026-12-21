@@ -1,12 +1,16 @@
-// Browser tests for the Michelin page. They open the built files from disk; the network is not needed
-// (map calls go to a small stand-in for Leaflet in stub-leaflet.js).
+// Browser tests for the Michelin page. The network is not needed (map calls go to a small stand-in for
+// Leaflet in stub-leaflet.js).
 //
 //   node _src/michelin/build.mjs && node _src/michelin/test/run.mjs
+//
+// Most checks run on a page built from test/fixture.json, a frozen copy of the data (63 restaurants), so
+// they keep passing as data.json grows. The last section checks the real built site.
 //
 // Needs Playwright (`npm i playwright`, or set PLAYWRIGHT_DIR to a node_modules folder that has it).
 // Set CHROME_PATH to use an installed Chrome instead of Playwright's own browser.
 import { createRequire } from 'node:module';
 import { mkdtempSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -19,7 +23,8 @@ const TMP = mkdtempSync(join(tmpdir(), 'michelin-test-'));
 const SHOTS = join(TMP, 'shots') + '/';
 mkdirSync(SHOTS, { recursive: true });
 const url = (...parts) => pathToFileURL(join(root, ...parts)).href;
-const FILE = url('_src', 'michelin', 'michelin.html');
+execFileSync(process.execPath, [join(here, '..', 'build.mjs'), '--data', join(here, 'fixture.json'), '--editable', join(TMP, 'fixture', 'michelin.html'), '--published', join(TMP, 'fixture', 'index.html')]);
+const FILE = pathToFileURL(join(TMP, 'fixture', 'michelin.html')).href;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox'] });
 const results = [];
 const ok = (name, cond, extra = '') => { results.push((cond ? 'PASS ' : 'FAIL ') + name + (extra ? '  ' + extra : '')); };

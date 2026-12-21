@@ -39,6 +39,7 @@ It does not need the network; map calls go to a stand-in for Leaflet, so it chec
     node _src/michelin/build.mjs && node _src/michelin/test/run.mjs
 
 It needs Playwright (`npm i playwright`). Run it after changing `template.html`.
+Most checks use `test/fixture.json`, a frozen copy of the data, so adding restaurants to `data.json` does not break them.
 
 ## Icons and share preview
 
